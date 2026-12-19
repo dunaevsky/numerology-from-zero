@@ -714,8 +714,8 @@ function lpMore(n){const x=LPF[n];if(!x)return"";const li=a=>`<ul>${a.map(t=>`<l
  return`<details class="lpf"><summary>More about Life Path ${n}</summary><h4>Strengths</h4>${li(x.s)}<h4>Weaknesses</h4>${li(x.w)}<h4>Best professions</h4>${li(x.p)}<h4>Love and relationships</h4><p>${x.l}</p><h4>Lucky factors</h4><table>${x.k.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("")}</table></details>`}
 /* friendly and difficult numbers, two streams */
 const WLP={1:{g:[3,5,9],r:[2,4,8]},2:{g:[6,8,9],r:[1,4]},3:{g:[1,5,9],r:[]},4:{g:[2,6,8],r:[]},5:{g:[1,3,7],r:[]},6:{g:[2,8,9],r:[]},7:{g:[4,5,9],r:[]},8:{g:[2,4,6],r:[]},9:{g:[1,3,6],r:[]}};
-function cmpRow(t,sub,g,r){return`<div class="cr"><b>${t}<small>${sub}</small></b>${[1,2,3,4,5,6,7,8,9].map(k=>`<a href="#n-${k}" class="${g.includes(k)?"g":r.includes(k)?"r":""}" aria-label="${k}: ${g.includes(k)?"good":r.includes(k)?"difficult":"not mentioned"}. Open number ${k}">${k}</a>`).join("")}</div>`}
-const LEG=`<p class="lg"><i class="g"></i>good <i class="r"></i>difficult <i></i>not mentioned</p>`;
+function cmpRow(t,sub,g,r){return`<div class="cr"><b>${t}<small>${sub}</small></b>${[1,2,3,4,5,6,7,8,9].map(k=>`<a href="#n-${k}" class="${g.includes(k)?"g":r.includes(k)?"r":""}" aria-label="${k}: ${g.includes(k)?"good":r.includes(k)?"difficult":"neutral"}. Open number ${k}">${k}</a>`).join("")}</div>`}
+const LEG=`<p class="lg"><i class="g"></i>good <i class="r"></i>difficult <i></i>neutral</p>`;
 function cmpStrip(n){return`<div class="cmp"><h3>Which numbers get on with a ${n}?</h3><span class="stream">Vedic</span>${cmpRow("Mulank "+n,"birth day",N[n].f,N[n].c)}${cmpRow("Life Path "+n,"whole date, as partners",WLP[n].g,WLP[n].r)}${LEG}<p class="lg">The two lists don't agree, and they rate different numbers: one rates your birth day (Mulank), the other your whole date (Life Path) as a partner match.</p></div>`}
 
 /* nine numbers tabs */
