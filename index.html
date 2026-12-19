@@ -82,6 +82,12 @@ button.ghost{background:transparent;color:inherit;border:2px solid currentColor}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
 .facts div{background:#ffffff12;border-radius:12px;padding:10px 12px;font-size:15px}
 .facts span{display:block;font-size:13px;opacity:.75}
+.cmp{margin-top:6px}.cmp h3{margin-bottom:8px}
+.cr{display:grid;grid-template-columns:7.2em repeat(9,minmax(0,1fr));gap:4px;align-items:center;margin-bottom:5px}
+.cr b{font-weight:600;line-height:1.1}.cr b .stream{margin:0}.cr small{display:block;font-size:12px;font-weight:400;opacity:.8;margin-top:3px}
+.cr i,.lg i{font-style:normal;display:grid;place-items:center;height:36px;border-radius:8px;font-weight:600;font-size:15px;background:#ffffff12}
+.cr i.g,.lg i.g{background:var(--ok);color:#fff}.cr i.r,.lg i.r{background:var(--ver);color:#fff}
+.lg{font-size:14px;opacity:.85;margin:6px 0 0}.lg i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin:0 3px 0 8px}.lg i:first-child{margin-left:0}
 ul{padding-left:1.2em;margin:.3em 0 1em}li{margin:.2em 0}
 .sw{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:4px;border:1px solid #fff6}
 .ltab{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;margin:12px 0;text-align:center;font-size:14px}
@@ -393,6 +399,7 @@ footer{font-size:15px}
  <div>
   <h2>Compatibility between two people</h2>
   <p>Vedic numerology compares two Mulanks in both directions: how A's number treats B's, and how B's treats A's. Each number has friends and difficult numbers (Step 3). The same check works between your own Mulank and Bhagyank.</p>
+  <p>Lo Shu compares two people another way: it lays their two grids side by side to see which numbers they share and which are missing from both.</p>
   <p>The Vedic stream adds a caution: for marriage, numerology is one input only, and full birth charts should be compared.</p>
   <button class="ghost" data-done="match">Mark lesson done</button>
  </div>
@@ -451,10 +458,11 @@ footer{font-size:15px}
   <li><a href="https://astroridhis.com/numerology/learn-numerology/">Astroridhis, Learn numerology</a>: the core numbers and the order of lessons.</li>
   <li>Astroridhis, <a href="https://astroridhis.com/numerology/expression-number-calculator/">Expression</a>, <a href="https://astroridhis.com/numerology/soul-urge-number-calculator/">Soul Urge</a> and <a href="https://astroridhis.com/numerology/personality-number-calculator/">Personality</a> numbers: what each name number stands for, and the meaning of each value.</li>
   <li><a href="https://astroridhis.com/numerology/personal-year-calculator/">Astroridhis, Personal Year calculator</a>: the Personal Year and the name of each year.</li>
+  <li>Astroridhis, Life Path <a href="https://astroridhis.com/astrology/life-path-1/">1</a>, <a href="https://astroridhis.com/astrology/life-path-2/">2</a>, <a href="https://astroridhis.com/astrology/life-path-3/">3</a>, <a href="https://astroridhis.com/astrology/life-path-4/">4</a>, <a href="https://astroridhis.com/astrology/life-path-5/">5</a>, <a href="https://astroridhis.com/astrology/life-path-6/">6</a>, <a href="https://astroridhis.com/astrology/life-path-7/">7</a>, <a href="https://astroridhis.com/astrology/life-path-8/">8</a>, <a href="https://astroridhis.com/astrology/life-path-9/">9</a>: which Life Path numbers match well as partners, and which are difficult.</li>
  </ul>
  <h3>Lo Shu</h3>
  <ul>
-  <li><a href="https://astroridhis.com/numerology/loshu-grid-guide/">Astroridhis, Lo Shu grid guide</a>: the planes of the grid.</li>
+  <li><a href="https://astroridhis.com/numerology/loshu-grid-guide/">Astroridhis, Lo Shu grid guide</a>: the planes of the grid, and comparing two people's grids.</li>
  </ul>
  <button class="ghost" id="reset">Reset my progress</button>
 </div></footer>
@@ -669,6 +677,11 @@ function cores(){const {d,n,m,b,lp,nn}=ME,has=clean(n).length>0,hb=hebL(n),nm=es
  ${c.all?`<details><summary>All values</summary><ul class="vals">${c.all.map(([k,t])=>`<li${k===c.me?' class="me"':""}><b class="k">${k}</b><span>${t}</span></li>`).join("")}</ul></details>`:""}
  <details><summary>Work it out step by step</summary><p>${c.how}</p>${c.steps?`<div class="player" id="pl-${c.t.replace(/\W/g,"")}"></div>`:`<p class="ex">${c.ex}</p>`}</details></div>`).join("");C.forEach(c=>c.steps&&player("pl-"+c.t.replace(/\W/g,""),c.steps))}
 
+/* friendly and difficult numbers, two streams */
+const WLP={1:{g:[3,5,9],r:[2,4,8]},2:{g:[6,8,9],r:[1,4]},3:{g:[1,5,9],r:[]},4:{g:[2,6,8],r:[]},5:{g:[1,3,7],r:[]},6:{g:[2,8,9],r:[]},7:{g:[4,5,9],r:[]},8:{g:[2,4,6],r:[]},9:{g:[1,3,6],r:[]}};
+function cmpRow(st,sub,g,r){return`<div class="cr"><b><span class="stream">${st}</span><small>${sub}</small></b>${[1,2,3,4,5,6,7,8,9].map(k=>`<i class="${g.includes(k)?"g":r.includes(k)?"r":""}" aria-label="${k}: ${g.includes(k)?"good":r.includes(k)?"difficult":"not mentioned"}">${k}</i>`).join("")}</div>`}
+function cmpStrip(n){return`<div class="cmp"><h3>Which numbers get on with a ${n}?</h3>${cmpRow("Vedic","Mulank "+n,N[n].f,N[n].c)}${cmpRow("Western","Life Path "+n,WLP[n].g,WLP[n].r)}<p class="lg"><i class="g"></i>good <i class="r"></i>difficult <i></i>not mentioned</p><p class="lg">The streams don't agree, and they rate different numbers: Vedic rates your birth day (Mulank), Western rates your whole date (Life Path) as a partner match.</p></div>`}
+
 /* nine numbers tabs */
 let cur=1;const TABS=[1,2,3,4,5,6,7,8,9,"11 22 33","Karmic"];
 function tabs(){$("tabs").innerHTML=TABS.map(n=>`<button role="tab" aria-selected="${n===cur}" data-n="${n}" aria-label="${typeof n==="number"?"Number "+n:n}" style="${typeof n==="number"?"":"font-size:17px;font-family:Hind,sans-serif;font-weight:600"}">${n}</button>`).join("");
@@ -676,7 +689,7 @@ function tabs(){$("tabs").innerHTML=TABS.map(n=>`<button role="tab" aria-selecte
  if(cur==="Karmic"){$("numview").innerHTML=`<div class="num"><div><div class="big" style="font-size:clamp(70px,10vw,110px)">13 14 16 19</div></div><div><h3>Karmic debt numbers</h3><p>A Western idea. If a total passes through one of these on the way to a single digit, or you were born on that day, it's said to point to a lesson carried from the past.</p><ul>${[13,14,16,19].map(k=>`<li>${KD[k]}</li>`).join("")}</ul></div></div>`;return}
  const x=N[cur];
  $("numview").innerHTML=`<div class="num"><div><div class="big">${cur}</div><h3>${x.word}</h3><p>Ruled by ${x.p} (${x.hi}). Mulank ${cur} if born on the ${x.days.join(", ")} of any month.</p>
- <div class="facts"><div><span>Lucky day</span>${x.day}</div><div><span>Gemstone</span>${x.gem}</div><div><span>Friendly numbers</span>${x.f.join(", ")}</div><div><span>Difficult numbers</span>${x.c.join(", ")}</div><div><span>Lucky colours</span>${x.col.map(c=>`<i class="sw" style="background:${c[1]}"></i>${c[0]}`).join("<br>")}</div></div></div>
+ <div class="facts"><div><span>Lucky day</span>${x.day}</div><div><span>Gemstone</span>${x.gem}</div><div><span>Lucky colours</span>${x.col.map(c=>`<i class="sw" style="background:${c[1]}"></i>${c[0]}`).join("<br>")}</div></div>${cmpStrip(cur)}</div>
  <div><h3>Strengths</h3><ul>${x.str.map(s=>`<li>${s}</li>`).join("")}</ul><h3>Watch out for</h3><ul>${x.weak.map(s=>`<li>${s}</li>`).join("")}</ul><h3>Work and love</h3><p>${x.work} ${x.love}</p><h3>Remedies</h3><ul>${x.rem.map(s=>`<li>${s}</li>`).join("")}</ul></div></div>`}
 $("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b){const v=b.dataset.n;cur=isNaN(+v)?v:+v;tabs()}});
 $("tabs").addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){const i=(TABS.indexOf(cur)+(e.key==="ArrowRight"?1:TABS.length-1))%TABS.length;cur=TABS[i];tabs();$("tabs").children[i].focus()}});
