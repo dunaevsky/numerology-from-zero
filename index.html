@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Numerology from zero</title>
+<meta name="claude:search" content="A beginner's numerology course that goes from zero to reading a full chart. Enter a name and birth date to see every core number worked out: Mulank, Bhagyank, Life Path, Expression, Soul Urge, Personality and Hebrew gematria. Then follow lessons on the nine numbers and planets, Vedic, Chaldean, Pythagorean, Lo Shu grid, mobile number and Kabbalah systems, each with a live calculator, plus compatibility and a practice quiz. Saffron, plum and vermilion colours.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Hind:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#1a0b1d);--ink:light-dark(#2a0f2e,#f7ead9);--soft:light-dark(#6b4a66,#cdb6c6);
+--saf:#f4a321;--plum:#2a0f2e;--ver:light-dark(#c8231b,#ff6a4d);
+--card:light-dark(#ffffff,#26122a);--line:light-dark(#ecdcc4,#3d2340);--pale:light-dark(#fdeccc,#2f1a20);
+--ok:light-dark(#1f7a45,#5fd08f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Hind,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Rozha One",Georgia,serif;font-weight:400;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(30px,4vw,44px)}h3{font-size:24px;margin-top:.6em}
+p{max-width:68ch}a{color:var(--ver)}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:var(--plum);color:#f7ead9;display:flex;gap:4px;align-items:center;padding:8px max(5vw,16px);overflow-x:auto}
+nav b{flex:none;font-family:"Rozha One",serif;font-weight:400;font-size:20px;margin-right:10px;white-space:nowrap}
+nav a{color:#f7ead9;text-decoration:none;padding:10px 11px;border-radius:8px;white-space:nowrap;font-size:15px;flex:none}
+nav a:hover,nav a:focus-visible{background:#ffffff1f}
+nav a.done::after{content:" ✓";color:var(--saf)}
+.hero{background:var(--saf);color:#2a0f2e}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr)}}
+.hero p{font-size:18px}
+label{font-weight:600;display:block;margin:14px 0 6px}
+input,select,button{font:inherit;font-size:16px;min-height:44px;border-radius:10px}
+input,select{border:2px solid var(--ink);background:var(--bg);color:var(--ink);padding:8px 12px}
+.hero input,.hero select{border-color:#2a0f2e;background:#fffaf0;color:#2a0f2e}
+button{border:0;background:var(--ver);color:#fff;padding:10px 18px;font-weight:600;cursor:pointer}
+button.ghost{background:transparent;color:inherit;border:2px solid currentColor}
+:focus-visible{outline:3px solid var(--ver);outline-offset:2px}
+.hero :focus-visible{outline-color:#2a0f2e}
+.dmy{display:grid;grid-template-columns:4.5em minmax(0,1fr) 6em;gap:8px;max-width:400px}
+.dmy input,.dmy select{width:100%}
+.wide{width:100%;max-width:400px}
+.dash{background:var(--plum);color:#f7ead9;border-radius:22px;padding:clamp(16px,2.5vw,26px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media(max-width:520px){.dash{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.dash a{display:block;background:#ffffff10;border-radius:14px;padding:12px;color:#f7ead9;text-decoration:none;border:1px solid #ffffff18}
+.dash a:hover{background:#ffffff1c}
+.dash .n{font-family:"Rozha One",serif;font-size:clamp(40px,5vw,56px);line-height:1;color:var(--saf);display:block}
+.dash small{display:block;font-size:13px;opacity:.85;line-height:1.3}
+.dash .t{font-weight:600;font-size:15px}
+.dash .wide2{grid-column:span 2}.n .r{font-size:.5em;opacity:.8}.dash .wide4{grid-column:1/-1}
+.road{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:18px}
+@media(max-width:600px){.road{grid-template-columns:minmax(0,1fr)}}
+.road a{background:#2a0f2e;color:#f7ead9;text-decoration:none;border-radius:12px;padding:10px 12px;font-size:15px;line-height:1.3}
+.road b{display:block;font-family:"Rozha One",serif;font-weight:400;font-size:20px;color:var(--saf)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+@media(max-width:800px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.steps{display:flex;flex-wrap:nowrap;gap:8px;align-items:center;font-size:19px;margin:10px 0;overflow-x:auto;white-space:nowrap;padding-bottom:4px;scrollbar-width:thin}
+.steps>*{flex:none}
+@media(max-width:600px){.steps{gap:4px;font-size:16px}.steps .chip{min-width:34px;min-height:38px;padding:0 6px}}
+.chip{display:inline-grid;place-items:center;min-width:44px;min-height:44px;padding:0 10px;border-radius:10px;background:var(--pale);font-weight:600;white-space:nowrap}
+.chip.f{background:var(--ver);color:#fff}
+.alt{background:var(--plum);color:#f7ead9}
+.alt .panel{background:#ffffff0f;border-color:#ffffff22}
+.alt a{color:#ffb39f}
+.alt input,.alt select{border-color:#f7ead9;background:#1a0b1d;color:#f7ead9}
+.pale{background:var(--pale)}
+.alt .chip{background:#ffffff18}
+.cores{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px;margin-top:18px}
+.core h3{margin:0}
+.core .n{font-family:"Rozha One",serif;font-size:48px;line-height:1;color:var(--ver);float:right;margin-left:10px}
+.aka{font-size:14px;color:var(--soft);margin:2px 0 8px}
+.ex{background:var(--pale);border-radius:10px;padding:8px 12px;font-size:15px;overflow-wrap:anywhere}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 18px}
+.tabs button{min-width:52px;height:52px;padding:0 10px;font-family:"Rozha One",serif;font-weight:400;font-size:24px;background:#ffffff14;color:#f7ead9}
+.tabs button[aria-selected=true]{background:var(--saf);color:#2a0f2e}
+.num{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(16px,3vw,40px)}
+@media(max-width:760px){.num{grid-template-columns:minmax(0,1fr)}}
+.big{font-family:"Rozha One",serif;font-size:clamp(110px,16vw,180px);line-height:.9;color:var(--saf)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.facts div{background:#ffffff12;border-radius:12px;padding:10px 12px;font-size:15px}
+.facts span{display:block;font-size:13px;opacity:.75}
+ul{padding-left:1.2em;margin:.3em 0 1em}li{margin:.2em 0}
+.sw{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:4px;border:1px solid #fff6}
+.ltab{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;margin:12px 0;text-align:center;font-size:14px}
+.ltab div{background:var(--pale);border-radius:8px;padding:6px 2px;overflow-wrap:anywhere}
+.ltab b{display:block;font-family:"Rozha One",serif;font-weight:400;font-size:22px;color:var(--ver)}
+.alt .ltab div{background:#ffffff14}.alt .ltab b{color:var(--saf)}
+.letters{display:flex;flex-wrap:wrap;gap:4px;margin:10px 0}
+.letters span{display:inline-grid;place-items:center;width:38px;height:48px;border-radius:8px;background:var(--pale);font-weight:600;line-height:1.1;font-size:15px}
+.letters span i{font-style:normal;font-size:13px;color:var(--ver)}
+.letters span.v{outline:2px solid var(--saf)}
+.alt .letters span{background:#ffffff14}.alt .letters span i{color:var(--saf)}
+.box{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-width:320px;aspect-ratio:1;margin:12px 0}
+.box div{border-radius:12px;display:grid;place-items:center;align-content:center;background:var(--plum);color:var(--saf);font-family:"Rozha One",serif;font-size:clamp(22px,4vw,30px);line-height:1;text-align:center;overflow-wrap:anywhere;padding:4px}
+.box div.miss{background:var(--pale);color:var(--soft);font-size:18px;font-family:Hind,sans-serif}
+.box small{display:block;font-family:Hind,sans-serif;font-size:12px;color:#f7ead9;opacity:.8;margin-top:2px}
+.box .miss small{color:var(--soft)}
+.alt .box div{background:#ffffff1c}.alt .box div.miss{background:#00000033;color:#cdb6c6}
+.lines{display:grid;gap:6px;margin:10px 0}
+.lines div{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;padding:8px 12px;border-radius:10px;background:var(--pale);font-size:15px}
+.lines .s{background:color-mix(in srgb,var(--ok) 22%,transparent)}
+.lines .w{background:color-mix(in srgb,var(--ver) 20%,transparent)}
+.alt .lines div{background:#ffffff10}
+.alt .lines .s{background:#5fd08f33}.alt .lines .w{background:#ff6a4d33}
+.tl{display:grid;gap:4px;margin:12px 0}
+.tl div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px;align-items:center;font-size:14px}
+.tl i{display:block;height:28px;border-radius:6px;background:var(--pale);font-style:normal;padding:4px 8px;font-size:13px;white-space:nowrap;overflow:hidden}
+.tl .now i{background:var(--ver);color:#fff;font-weight:600}
+.alt .tl i{background:#ffffff18}
+.bar{height:12px;border-radius:6px;background:var(--pale);overflow:hidden;margin:6px 0 2px}
+.bar i{display:block;height:100%;background:var(--ver)}
+.verdict{font-size:18px;margin-top:14px}
+.q{font-size:21px;font-weight:600;margin:6px 0 14px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.opts button{background:var(--pale);color:var(--ink);text-align:left}
+.opts button.ok{background:#1f8a4c;color:#fff}.opts button.no{background:var(--ver);color:#fff}
+.fb{min-height:3em;margin-top:12px}
+.score{display:flex;gap:18px;flex-wrap:wrap;font-size:15px;color:var(--soft)}
+.score b{font-family:"Rozha One",serif;font-weight:400;font-size:30px;color:var(--ink);display:block;line-height:1}
+.note{font-size:14px;opacity:.8}
+.heb{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:4px;margin:12px 0}
+.heb button{background:#ffffff14;color:#f7ead9;padding:4px;display:grid;line-height:1.2;font-weight:400}
+.heb button b{font-size:24px;font-family:serif}.heb button small{font-size:12px;opacity:.8}
+.mist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.tg{display:flex;align-items:center;gap:12px;cursor:pointer;font-weight:600;min-height:44px}
+.tg input{appearance:none;-webkit-appearance:none;flex:none;width:52px;height:30px;min-height:0;border-radius:15px;background:var(--line);border:0;padding:0;position:relative;cursor:pointer;transition:background .2s;margin:0}
+.tg input::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0004;transition:transform .2s}
+.tg input:checked{background:var(--ver)}
+.tg input:checked::after{transform:translateX(22px)}
+@media(prefers-reduced-motion:reduce){.tg input,.tg input::after{transition:none}}
+details{border-bottom:1px solid var(--line);padding:6px 0}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.syn{border-collapse:collapse;width:100%;font-size:15px;margin-top:10px}
+.syn th,.syn td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+.beats h3{margin-top:0}
+.lbl{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--soft);margin:14px 0 2px}
+.core details{border-bottom:0;border-top:1px solid var(--line);padding:0}
+.core summary{min-height:44px;font-size:15px}
+.vals{list-style:none;padding:0;margin:0 0 10px;font-size:15px}.vals li{padding:4px 0;display:grid;grid-template-columns:2.2em minmax(0,1fr)}
+.vals .k{font-family:"Rozha One",serif;font-weight:400;font-size:20px;line-height:1.1;color:var(--ver)}
+.vals li.me{background:var(--pale);border-radius:8px}
+.src{font-size:13px;color:var(--soft);margin:10px 0 0}
+.differ{margin-top:24px}
+.next{display:inline-block;margin:20px 12px 0 0;padding:10px 18px;border-radius:10px;background:var(--plum);color:#f7ead9;text-decoration:none;font-weight:600}
+.pl{list-style:none;padding:0;margin:8px 0;display:grid;gap:6px}
+.pl li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.pl li.cur{border-color:var(--ver);box-shadow:0 0 0 1px var(--ver)}
+.pl .say{display:block;font-size:15px}
+.pl .steps{margin:6px 0 0;font-size:17px}
+.plb{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0 10px}
+.plb button{padding:8px 14px}
+.plb button:disabled{opacity:.45;cursor:default}
+.plc{font-size:14px;color:var(--soft);margin-left:auto}
+.pyin{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:420px}
+.pyin label{margin:0;font-size:14px}.pyin input{width:100%;margin-top:4px}
+.pyv{font-family:"Rozha One",serif;font-weight:400;font-size:26px;color:var(--ver);margin-right:8px}
+.pycycle{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px}
+.pycycle button{background:var(--pale);color:var(--ink);padding:4px 2px;display:grid;line-height:1.1;font-weight:400}
+.pycycle button b{font-family:"Rozha One",serif;font-weight:400;font-size:22px}
+.pycycle button small{font-size:12px;opacity:.8}
+.pycycle button.on{background:var(--ver);color:#fff}
+@media(max-width:600px){.pycycle small{font-size:10px}.plc{margin-left:0;flex-basis:100%}}
+.letters span.dim{opacity:.35}
+.wraps{margin-top:6px}
+.stream{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;padding:2px 9px;border-radius:999px;background:var(--plum);color:#f7ead9;margin:0 0 6px}
+.alt .stream{background:var(--saf);color:#2a0f2e}
+footer{font-size:15px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav aria-label="Lessons">
+ <b>Numerology from zero</b>
+ <a href="#basics" data-l="basics">Basics</a><a href="#core" data-l="core">Core numbers</a><a href="#numbers" data-l="numbers">1 to 9</a><a href="#vedic" data-l="vedic">Vedic</a><a href="#chaldean" data-l="chaldean">Chaldean</a><a href="#pythagorean" data-l="pythagorean">Pythagorean</a><a href="#loshu" data-l="loshu">Lo Shu</a><a href="#mobile" data-l="mobile">Mobile</a><a href="#kabbalah" data-l="kabbalah">Kabbalah</a><a href="#match" data-l="match">Compatibility</a><a href="#quiz" data-l="quiz">Practice</a><a href="#faq">Mistakes and FAQ</a>
+</nav>
+
+<header class="band hero" id="start"><div class="in">
+ <div>
+  <h1>Learn numerology from zero, using your own chart</h1>
+  <p>Every birth date and every name carries numbers. For thousands of years, from Babylon to India, people have read those numbers as a map of character. Each digit from 1 to 9 has its own nature and its own ruling planet, and together they describe who you are, what drives you and where your life is heading.</p>
+  <p>Enter your name and birth date once. Every lesson below then decodes your own chart, step by step.</p>
+  <label for="nm">Full name at birth</label>
+  <input id="nm" class="wide" dir="auto" autocomplete="off" aria-describedby="nmh">
+  <label for="dob-d">Date of birth</label>
+  <div class="dmy" id="dob" data-v=""></div>
+  <p class="note" id="nmh">Type your name in English, in Hebrew, or both. Hebrew letters are read with gematria. What you type stays only in this browser.</p>
+  <div class="road">
+   <a href="#basics"><b>Step 1</b>How numbers reduce</a>
+   <a href="#core"><b>Step 2</b>Your six core numbers</a>
+   <a href="#numbers"><b>Step 3</b>The nine numbers</a>
+   <a href="#vedic"><b>Step 4</b>Six systems</a>
+   <a href="#quiz"><b>Step 5</b>Practise</a>
+  </div>
+ </div>
+ <div class="dash" id="dash" aria-live="polite"></div>
+</div></header>
+
+<section class="band" id="basics"><div class="in grid2">
+ <div>
+  <h2>Step 1: The one trick behind everything</h2>
+  <p>Numerology rests on one old idea: numbers aren't only for counting. Each one has a quality. One begins, two joins, three creates, and so on up to nine, which completes the cycle. The priests of Babylon, Pythagoras and his school in Greece, the seers of Vedic India and the Kabbalists of Jewish mysticism all built systems on that idea. Their methods differ, but each one turns the raw facts of your life, the day you were born and the name you were given, into numbers that can be read.</p>
+  <p>Almost every number in numerology comes from the same move: <b>add the digits, then add them again</b>, until only one digit is left.</p>
+  <p>That's why everything ends up between 1 and 9. Each of the nine numbers has a character, and in Indian numerology each one is ruled by a planet: 1 Sun, 2 Moon, 3 Jupiter, 4 Rahu, 5 Mercury, 6 Venus, 7 Ketu, 8 Saturn, 9 Mars.</p>
+  <p>Two exceptions show up later. Western teachers keep <b>11, 22 and 33</b> as "master numbers" instead of reducing them. Some systems also read the two-digit total before the last step, called a <b>compound number</b>.</p>
+  <p>There are two raw materials: your <b>birth date</b>, which never changes, and your <b>name</b>, where letters are turned into numbers. Different systems give letters different values. Each system reads the same name and date from its own angle, so their numbers can differ. Practitioners often compare several systems side by side to get a fuller picture.</p>
+  <button class="ghost" data-done="basics">Mark lesson done</button>
+ </div>
+ <div class="panel">
+  <h3>Try it: reduce any number</h3>
+  <label for="rn">A number, such as a year or a house number</label>
+  <input id="rn" class="wide" inputmode="numeric">
+  <label class="tg" style="margin-top:12px"><input type="checkbox" id="rkm" role="switch"><span>Stop at 11, 22 or 33 (the Western master-number rule)</span></label>
+  <div class="steps" id="rsteps" aria-live="polite"></div>
+ </div>
+</div></section>
+
+<section class="band pale" id="core"><div class="in">
+ <h2>Step 2: Your core numbers</h2>
+ <div class="grid2 beats">
+  <div><h3>Where these numbers come from</h3><p>The core numbers come from two schools. <b>Mulank</b> and <b>Bhagyank</b> are the two pillars of Indian, or Vedic, numerology. <b>Life Path</b>, <b>Birthday</b>, <b>Expression</b>, <b>Soul Urge</b> and <b>Personality</b> come from Western numerology, which turns the letters of a name into numbers with Pythagorean values (Step 4c).</p></div>
+  <div><h3>The idea</h3><p>Your birth date never changes, so the date numbers describe what you were born with: your basic nature, and the direction your life tends to take. Your name adds three readings: the talents you came with, what you long for inside, and the impression you make on others.</p></div>
+ </div>
+ <div class="cores" id="cores"></div>
+ <div class="panel differ">
+  <h3>Where schools differ</h3>
+  <ul>
+   <li><b>"Destiny" means different numbers.</b> Vedic numerology uses it for Bhagyank, which comes from the date. Western numerology uses it for Expression, which comes from the name.</li>
+   <li><b>Life Path and Bhagyank.</b> Vedic numerology reads the whole date as one number and reduces it to 1–9. Western numerology keeps 11, 22 and 33 as master numbers. This course shows both: Bhagyank as 1–9, and Life Path with master numbers.</li>
+   <li><b>The letter Y.</b> This course counts Y as a consonant. Some Western numerologists count Y as a vowel when it sounds like one, which can change Soul Urge and Personality.</li>
+  </ul>
+  <details><summary>Same number, different names</summary>
+  <table class="syn stack"><thead><tr><th>In this course</th><th>Also called</th><th>Made from</th></tr></thead><tbody>
+   <tr><td>Mulank</td><td>Moolank, root number, psychic number, driver</td><td>Day of birth only</td></tr>
+   <tr><td>Bhagyank</td><td>Life Path, destiny number (Indian usage), conductor</td><td>Whole date of birth</td></tr>
+   <tr><td>Birthday number</td><td>The day itself, unreduced (13 stays 13)</td><td>Day of birth</td></tr>
+   <tr><td>Expression</td><td>Destiny number (Western usage), name number</td><td>Every letter of the full birth name</td></tr>
+   <tr><td>Soul Urge</td><td>Heart's desire</td><td>Vowels of the name</td></tr>
+   <tr><td>Personality</td><td>Outer self</td><td>Consonants of the name</td></tr>
+  </tbody></table>
+  </details>
+ </div>
+ <a class="next" href="#numbers">Next: Step 3, the nine numbers and their planets →</a>
+ <button class="ghost" data-done="core">Mark lesson done</button>
+</div></section>
+
+<section class="band alt" id="numbers"><div class="in">
+ <h2>Step 3: The nine numbers and their planets</h2>
+ <p>In Vedic numerology, each number from 1 to 9 has a ruling planet and a nature of its own. Pick a number to see its birth days as a Mulank, ruling planet, nature, the work it suits, friendly and difficult numbers, lucky day, colours, gemstone and remedies. Then open the extra tabs for master numbers and karmic debt numbers, which come from Western numerology.</p>
+ <div class="tabs" role="tablist" id="tabs"></div>
+ <div id="numview" role="tabpanel"></div>
+ <button class="ghost" data-done="numbers" style="margin-top:18px">Mark lesson done</button>
+</div></section>
+
+<section class="band" id="vedic"><div class="in">
+ <h2>Step 4a: Vedic numerology</h2>
+ <p>Vedic, or Indian, numerology links each number to one of the nine planets of Indian astrology. It always reduces to 1–9 and has no master numbers. The two pillars are <b>Mulank</b> (day of birth, your nature) and <b>Bhagyank</b> (whole date, your direction in life). Read them together: when they're friendly numbers, nature and destiny pull the same way.</p>
+ <div class="grid2">
+  <div class="panel">
+   <h3>Mulank and Bhagyank, worked out</h3>
+   <div id="vmb"></div>
+   <h3>The Vedic grid</h3>
+   <p>Place these digits in a 3×3 square laid out as 3 1 9 / 6 7 5 / 2 8 4: the day, the month, the last two digits of the year, plus your Mulank and Bhagyank. Zeros are skipped. Filled squares are strengths, and empty ones are qualities to work on (see the Lo Shu lesson for what each number means).</p>
+   <div id="vgrid"></div>
+  </div>
+  <div class="panel">
+   <h3>Life periods (Mahadasha)</h3>
+   <p>Vedic numerologists divide life into periods. The first period is ruled by your Mulank and lasts that many years. Then the next number takes over, and so on: after 9 comes 1 again.</p>
+   <div id="dasha"></div>
+   <p class="note">The period on red is the one running today.</p>
+  </div>
+ </div>
+ <button class="ghost" data-done="vedic" style="margin-top:18px">Mark lesson done</button>
+</div></section>
+
+<section class="band alt" id="chaldean"><div class="in grid2">
+ <div>
+  <h2>Step 4b: Chaldean numerology</h2>
+  <p>Chaldean is the oldest name system, from ancient Babylon. Letters are grouped by <b>sound</b>, not by alphabet order, and <b>no letter is worth 9</b>, because 9 was held sacred. Indian name-correction experts usually work with Chaldean values.</p>
+  <p>Add the values of every letter of the name you're known by. Keep the two-digit total too: Chaldean reads it as a <b>compound number</b> with its own flavour, then reduces it to the single root.</p>
+  <div class="ltab" id="chtab"></div>
+  <button class="ghost" data-done="chaldean">Mark lesson done</button>
+ </div>
+ <div class="panel">
+  <h3>Your Chaldean name number</h3>
+  <label for="chn">Name to check</label>
+  <input id="chn" class="wide" autocomplete="off">
+  <div class="letters" id="chl"></div>
+  <div class="steps" id="chs" aria-live="polite"></div>
+  <p id="chm"></p>
+  <p class="note">Name correction changes a spelling so that the name number is friendly to your Mulank and Bhagyank. This checks that friendship too.</p>
+ </div>
+</div></section>
+
+<section class="band" id="pythagorean"><div class="in grid2">
+ <div>
+  <h2>Step 4c: Pythagorean numerology</h2>
+  <p>Pythagorean is the Western system most English books use. Letters simply run 1 to 9 in alphabet order and then start again: A=1 … I=9, J=1 … R=9, S=1 … Z=8.</p>
+  <div class="ltab" id="pytab"></div>
+  <p>Two extra rules matter here:</p>
+  <ul>
+   <li><b>Master numbers.</b> If a total lands on 11, 22 or 33, keep it. It's read as a stronger version of 2, 4 or 6.</li>
+   <li><b>Karmic debt numbers.</b> If a total passes through 13, 14, 16 or 19 before you reduce it, that's a lesson you're said to carry: 13 hard work, 14 self-control, 16 humility, 19 independence without selfishness.</li>
+  </ul>
+  <h3>Personal Year</h3>
+  <span class="stream">Western</span>
+  <p>Numerology reads life in nine-year cycles. Your <b>Personal Year</b> number shows where you are in that cycle, and the theme of a calendar year for you.</p>
+  <div class="panel pyp">
+   <div class="pyin"><label>Birth day<input id="pyd" type="number" inputmode="numeric" min="1" max="31"></label><label>Birth month<input id="pym" type="number" inputmode="numeric" min="1" max="12"></label><label>Year<input id="pyy" type="number" inputmode="numeric" min="1000" max="9999"></label></div>
+   <div class="player" id="pyplayer"></div>
+   <p class="lbl">Your nine-year cycle</p>
+   <div class="pycycle" id="pycycle"></div>
+   <p class="note">Tap a year to work it out.</p>
+   <p class="note">The Western stream follows the calendar year, starting on 1 January. Some numerologists count from birthday to birthday instead, as in the Indian Yearly Dasha.</p>
+  </div>
+  <button class="ghost" data-done="pythagorean">Mark lesson done</button>
+ </div>
+ <div class="panel">
+  <h3>Your Pythagorean chart</h3>
+  <div class="letters" id="pyl"></div>
+  <p class="note">Vowels have a saffron outline. Y is counted as a consonant.</p>
+  <div id="pyout"></div>
+ </div>
+</div></section>
+
+<section class="band alt" id="loshu"><div class="in grid2">
+ <div>
+  <h2>Step 4d: The Lo Shu grid</h2>
+  <p>Lo Shu is a 3×3 magic square from Chinese tradition. Every row, column and diagonal adds up to 15:</p>
+  <p style="font-family:'Rozha One',serif;font-size:26px;line-height:1.3">4 9 2<br>3 5 7<br>8 1 6</p>
+  <p>Write every digit of your date of birth into its square and skip the zeros. Then read it three ways:</p>
+  <ul>
+   <li><b>Repeated numbers</b> strengthen that quality. Too many can tip it into excess.</li>
+   <li><b>Missing numbers</b> are areas that don't come naturally. They aren't fixed weaknesses, just places that take effort.</li>
+   <li><b>Planes and arrows.</b> A full row, column or diagonal is a strength, and an empty one is a lesson. Rows are the mental, emotional and practical planes. Columns are thought, will and action.</li>
+  </ul>
+  <button class="ghost" data-done="loshu">Mark lesson done</button>
+ </div>
+ <div class="panel">
+  <h3>Your Lo Shu grid</h3>
+  <label><input type="checkbox" id="lsx" style="min-height:auto;width:20px;height:20px;vertical-align:-4px"> Also add Mulank and Bhagyank (many Vedic numerologists do)</label>
+  <div id="lsgrid"></div>
+  <div class="lines" id="lslines"></div>
+  <h3>Missing numbers</h3>
+  <div id="lsmiss"></div>
+ </div>
+</div></section>
+
+<section class="band" id="mobile"><div class="in grid2">
+ <div>
+  <h2>Step 4e: Mobile number numerology</h2>
+  <p>A phone number is treated like a name you use every day. Add all its digits and reduce to a single root, which is ruled by that number's planet. Practitioners then check:</p>
+  <ul>
+   <li>Whether the root is a <b>friendly number</b> for your Mulank and Bhagyank (the Vedic friend list from Step 3), and not a difficult one.</li>
+   <li>The <b>last digit</b>, which is said to colour every call.</li>
+   <li><b>Two or more zeros in a row</b>, which are read as "empty" spots that weaken the number.</li>
+   <li><b>The same digit three or more times in a row</b>, which amplifies that planet for better or worse. Four or more 4s or 8s is usually flagged.</li>
+  </ul>
+  <button class="ghost" data-done="mobile">Mark lesson done</button>
+ </div>
+ <div class="panel">
+  <h3>Check a number</h3>
+  <label for="mob">Mobile number, digits only</label>
+  <input id="mob" class="wide" inputmode="numeric">
+  <div class="steps" id="mobs" aria-live="polite"></div>
+  <div class="lines" id="mobl"></div>
+ </div>
+</div></section>
+
+<section class="band alt" id="kabbalah"><div class="in grid2">
+ <div>
+  <h2>Step 4f: Kabbalah numerology</h2>
+  <p>Kabbalah numerology grows out of <b>gematria</b>, the Jewish tradition of reading Hebrew words through numbers. Each of the 22 Hebrew letters carries a value: 1 to 9 for the first nine, then tens, then hundreds up to 400. Words with equal totals are studied as connected.</p>
+  <p>Hebrew names are read directly: add the value of each letter as it's written. The five final letter forms (ך ם ן ף ץ) count the same as their regular forms. Then reduce the total like any other number.</p>
+  <p>If your name is written in Hebrew, type it at the top and your chart shows its gematria. There's no single agreed way to turn an English name into Hebrew letters, so it's best to use the Hebrew spelling you actually use.</p>
+  <button class="ghost" data-done="kabbalah">Mark lesson done</button>
+ </div>
+ <div class="panel">
+  <h3>Gematria calculator</h3>
+  <label for="hbn">Hebrew name or word</label>
+  <input id="hbn" class="wide" dir="rtl" lang="he" autocomplete="off">
+  <p class="note">Type with a Hebrew keyboard, or tap the letters below. Hebrew reads right to left.</p>
+  <div class="heb" id="heb"></div>
+  <div class="steps" id="hebw" aria-live="polite" dir="rtl"></div>
+  <button class="ghost" id="hebc">Clear</button> <button class="ghost" id="hebb">Delete last letter</button>
+ </div>
+</div></section>
+
+<section class="band" id="match"><div class="in grid2">
+ <div>
+  <h2>Compatibility between two people</h2>
+  <p>Vedic numerology compares two Mulanks in both directions: how A's number treats B's, and how B's treats A's. Each number has friends and difficult numbers (Step 3). The same check works between your own Mulank and Bhagyank.</p>
+  <p>The Vedic stream adds a caution: for marriage, numerology is one input only, and full birth charts should be compared.</p>
+  <button class="ghost" data-done="match">Mark lesson done</button>
+ </div>
+ <div class="panel">
+  <label for="ma-d">Person A, date of birth</label><div class="dmy" id="ma" data-v=""></div>
+  <label for="mb-d">Person B, date of birth</label><div class="dmy" id="mb" data-v=""></div>
+  <div class="verdict" id="mv" aria-live="polite"></div>
+ </div>
+</div></section>
+
+<section class="band pale" id="quiz"><div class="in grid2">
+ <div>
+  <h2>Step 5: Practise until it's automatic</h2>
+  <p>Questions are drawn at random from every lesson: Mulank, Bhagyank, Life Path with master numbers, letter values in both systems, Lo Shu squares and planets. Your score stays in this browser.</p>
+  <div class="score"><span><b id="sc">0</b>correct</span><span><b id="st">0</b>answered</span><span><b id="ss">0</b>streak</span><span><b id="sb">0</b>best streak</span></div>
+  <div class="bar"><i id="sbar" style="width:0%"></i></div>
+  <p class="note">Five correct in a row marks practice as done.</p>
+ </div>
+ <div class="panel">
+  <div class="q" id="qq"></div>
+  <div class="opts" id="qo"></div>
+  <div class="fb" id="qf" aria-live="polite"></div>
+  <button id="qn">Next question</button>
+ </div>
+</div></section>
+
+<section class="band" id="faq"><div class="in">
+ <h2>Beginner mistakes to avoid</h2>
+ <div class="mist">
+  <div class="panel"><h3>Reading one number alone</h3><p>The same number reads differently depending on what sits beside it. Always look at the date numbers and the name numbers together.</p></div>
+  <div class="panel"><h3>Mixing systems</h3><p>Chaldean and Pythagorean give letters different values. Pick one for name work and stick with it, or you'll compare apples with oranges.</p></div>
+  <div class="panel"><h3>Expecting exact dates</h3><p>Numbers show the broad tendencies and themes of a life, not a timeline of specific events. Read them as a map, not a schedule.</p></div>
+  <div class="panel"><h3>Jumping ahead</h3><p>Grids, mobile numbers and name correction all build on the core numbers. Get Steps 1 to 3 automatic first.</p></div>
+ </div>
+ <h2 style="margin-top:40px">Questions beginners ask</h2>
+ <details><summary>How long does it take to learn?</summary><p>The core numbers take an afternoon. Knowing the nine numbers by heart takes a week or two of practice. Grids and name work take a few weeks more.</p></details>
+ <details><summary>Which system should I start with?</summary><p>If you follow Indian teachers, start with Vedic (Mulank and Bhagyank) and use Chaldean values for names. If your books are Western, start with Pythagorean.</p></details>
+ <details><summary>Why do different systems give me different numbers?</summary><p>Each system reads you from its own angle: they use different letter tables, some keep master numbers, and some use your full birth name while others use the name you go by. That's why practitioners often compare several systems side by side to get a fuller picture.</p></details>
+ <details><summary>Do I need to know astrology?</summary><p>No. The planets here are simply labels for the nine numbers. Knowing astrology adds depth later, but you don't need it to start.</p></details>
+ <details><summary>Can I learn several systems at once?</summary><p>Learn one well first. Then the others are easy to add, because the reducing trick and the nine meanings carry over.</p></details>
+ <details><summary>Do business names work the same way?</summary><p>Yes. The letters are added the same way. Practitioners then check that the name number suits the owner's Mulank and Bhagyank.</p></details>
+</div></section>
+
+<footer class="band alt" id="about"><div class="in">
+ <h2>Where this comes from</h2>
+ <p>Each stream on this site follows one teacher or school.</p>
+ <h3>Vedic numerology</h3>
+ <ul>
+  <li><a href="https://www.youtube.com/watch?v=lb74T1Tc80c">Arun Pandit, Learn Full Numerology Course in 45 Minutes Only!</a>: the nine numbers, their planets, friendly and difficult numbers, remedies and compatibility.</li>
+  <li><a href="https://astroarunpandit.org/blogs/mulank-1/">Arun Pandit, Mulank 1 to 9</a> and <a href="https://astroarunpandit.org/blogs/mulank-vs-bhagyank/">Mulank vs Bhagyank</a>: what Mulank and Bhagyank stand for, and the nature of each Mulank.</li>
+  <li><a href="https://astroridhis.com/astrology/life-path/">Astroridhis, Life Path numbers</a>: the meaning of each whole-date value, 1 to 9.</li>
+  <li><a href="https://astroridhis.com/numerology/vedic-numerology-calculator/">Astroridhis, Vedic numerology calculator</a>: the Vedic grid and life periods.</li>
+ </ul>
+ <h3>Western (Pythagorean) numerology</h3>
+ <ul>
+  <li><a href="https://astroridhis.com/numerology/learn-numerology/">Astroridhis, Learn numerology</a>: the core numbers and the order of lessons.</li>
+  <li>Astroridhis, <a href="https://astroridhis.com/numerology/expression-number-calculator/">Expression</a>, <a href="https://astroridhis.com/numerology/soul-urge-number-calculator/">Soul Urge</a> and <a href="https://astroridhis.com/numerology/personality-number-calculator/">Personality</a> numbers: what each name number stands for, and the meaning of each value.</li>
+  <li><a href="https://astroridhis.com/numerology/personal-year-calculator/">Astroridhis, Personal Year calculator</a>: the Personal Year and the name of each year.</li>
+ </ul>
+ <h3>Lo Shu</h3>
+ <ul>
+  <li><a href="https://astroridhis.com/numerology/loshu-grid-guide/">Astroridhis, Lo Shu grid guide</a>: the planes of the grid.</li>
+ </ul>
+ <button class="ghost" id="reset">Reset my progress</button>
+</div></footer>
+
+<script>
+{
+const N={
+1:{p:"Sun",hi:"Surya",days:[1,10,19,28],word:"The leader",str:["Confident, ambitious and independent","A natural leader who likes to be first","Original thinker with strong willpower","Generous and protective toward family"],weak:["Can be proud, stubborn or bossy","Dislikes taking orders","Impatient when others are slow"],work:"Government, administration, management, politics, entrepreneurship: any role with authority. Best as the boss or running their own business.",love:"Loyal and protective, but wants respect from a partner.",f:[2,3,9],c:[8],day:"Sunday",col:[["Golden","#d4a017"],["Orange","#f28c28"],["Yellow","#f5d000"]],gem:"Ruby (Manik)",rem:["Offer water (arghya) to the Sun every morning","Respect your father and elders"]},
+2:{p:"Moon",hi:"Chandra",days:[2,11,20,29],word:"The feeler",str:["Gentle, caring and emotional","Imaginative, creative and intuitive","Diplomatic, keeps the peace","Strongly attached to mother and home"],weak:["Mood swings and overthinking","Low confidence, leaning on others","Takes criticism to heart"],work:"Art, music, writing, counselling, nursing, hospitality, teaching and partnership roles.",love:"Romantic and devoted; needs an emotionally caring partner.",f:[1,7],c:[8,9],day:"Monday",col:[["White","#ffffff"],["Cream","#f3e5c0"],["Light green","#9fd8a4"]],gem:"Pearl (Moti)",rem:["Respect your mother","Keep a silver item with you","Offer milk or water to a Shivling on Mondays"]},
+3:{p:"Jupiter",hi:"Guru",days:[3,12,21,30],word:"The teacher",str:["Wise, disciplined and knowledgeable","Honest, with strong values","Enjoys teaching and advising","Ambitious and respected"],weak:["Can be strict or preachy","Proud of their knowledge","Finds it hard to admit being wrong"],work:"Teaching, law, banking, finance, religion, consulting, management and government advisory roles.",love:"Takes relationships seriously and wants a partner they can respect.",f:[1,6,9],c:[5],day:"Thursday",col:[["Yellow","#f5d000"],["Saffron","#f4a321"]],gem:"Yellow sapphire (Pukhraj)",rem:["Respect teachers and elders","Apply a turmeric or saffron tilak","Donate yellow items on Thursdays"]},
+4:{p:"Rahu",hi:"Rahu",days:[4,13,22,31],word:"The rebel",str:["Practical, hard-working and determined","Thinks differently and questions rules","Good with technology, systems and planning","Loyal to a small circle"],weak:["Sudden ups and downs in life","Can be rebellious, stubborn or suspicious","Struggles to save money"],work:"IT, engineering, research, electronics, politics, media, aviation and other unconventional or technical fields.",love:"Loyal but not very expressive; needs a patient partner.",f:[1,5,6,7],c:[4,8],day:"Saturday and Sunday",col:[["Blue","#2f6fd6"],["Grey","#8a8a8a"],["Khaki","#bdb07a"]],gem:"Hessonite (Gomed), only after chart analysis",rem:["Feed birds and dogs","Keep your surroundings clean","Worship Lord Ganesha or Goddess Saraswati"]},
+5:{p:"Mercury",hi:"Budh",days:[5,14,23],word:"The communicator",str:["Smart, witty and quick-thinking","Good communicator with a business mind","Loves travel, change and new ideas","Adapts easily"],weak:["Restless and quickly bored","May take risky decisions","Starts many things, finishes few"],work:"Business, trading, sales, marketing, media, banking, accounts, travel and IT.",love:"Fun, charming partner who needs freedom and variety.",f:[1,6],c:[3],day:"Wednesday",col:[["Green","#2f9e44"],["Light grey","#c4c4c4"]],gem:"Emerald (Panna)",rem:["Feed green fodder to cows","Donate green moong on Wednesdays","Worship Lord Ganesha"]},
+6:{p:"Venus",hi:"Shukra",days:[6,15,24],word:"The lover of beauty",str:["Charming, attractive and well-mannered","Loves beauty, art, music and comfort","Family-oriented, responsible and kind","Popular"],weak:["Enjoys luxury and may overspend","Stubborn about what they like","Gets attached easily"],work:"Fashion, design, beauty, films, music, hospitality, interior décor, luxury goods and medicine.",love:"Romantic, loyal and caring.",f:[3,5,9],c:[1],day:"Friday",col:[["White","#ffffff"],["Light blue","#9ccbf0"],["Pink","#f2a2c0"]],gem:"Diamond (Heera) or opal",rem:["Worship Goddess Lakshmi on Fridays","Keep yourself and your home clean and fragrant","Respect women"]},
+7:{p:"Ketu",hi:"Ketu",days:[7,16,25],word:"The seeker",str:["Deep thinker with strong intuition","Spiritual, philosophical and curious","Independent and original","Enjoys research, nature and travel"],weak:["Can be secretive or moody","Feels misunderstood or lonely","Delays decisions by overthinking"],work:"Research, science, spirituality, astrology, writing, psychology, medicine and foreign-related work.",love:"Needs a partner who respects their need for space.",f:[1,2,4],c:[8,9],day:"Monday",col:[["White","#ffffff"],["Light green","#9fd8a4"],["Light yellow","#f6eb9a"]],gem:"Cat's eye (Lehsunia), only after chart analysis",rem:["Feed dogs","Worship Lord Ganesha","Spend time in meditation or prayer"]},
+8:{p:"Saturn",hi:"Shani",days:[8,17,26],word:"The patient builder",str:["Serious, patient and disciplined","Hard-working, responsible and honest","Strong sense of duty","Success comes slowly but lasts"],weak:["Delays and struggles early in life","Can be lonely, reserved or pessimistic","Sometimes seen as cold"],work:"Law, judiciary, administration, engineering, construction, mining, oil, iron and steel, and service roles.",love:"Deeply loyal but slow to show affection.",f:[4,5,6],c:[1,2,9],day:"Saturday",col:[["Dark blue","#1d2f6f"],["Black","#111111"],["Purple","#6a2c91"]],gem:"Blue sapphire (Neelam), only after chart analysis",rem:["Serve the poor and workers","Offer mustard oil to Shani Dev on Saturdays","Recite the Hanuman Chalisa"]},
+9:{p:"Mars",hi:"Mangal",days:[9,18,27],word:"The warrior",str:["Brave, energetic and courageous","Doesn't give up, fights for what's right","Generous and protective of loved ones","Leads in tough situations"],weak:["Quick temper and impatience","Acts without thinking","Prone to arguments and accidents"],work:"Army, police, sports, surgery, engineering, real estate, fire services: any job that needs courage.",love:"Passionate and loyal; needs to manage anger.",f:[1,3,6],c:[5,8],day:"Tuesday",col:[["Red","#d62828"],["Pink","#f2a2c0"]],gem:"Red coral (Moonga)",rem:["Worship Lord Hanuman on Tuesdays","Donate red lentils (masoor)","Practise controlling anger"]}
+};
+const W={1:"independent, a self-starter",2:"cooperative, sensitive, a peacemaker",3:"expressive, creative, sociable",4:"steady, methodical, a builder",5:"curious, adaptable, freedom-loving",6:"caring, responsible, home-centred",7:"thoughtful, analytical, inward-looking",8:"ambitious, organised, drawn to power and money",9:"generous, idealistic, a humanitarian",11:"a master 2: highly intuitive and inspiring, often nervous",22:"a master 4: turns big visions into real structures",33:"a master 6: devoted to teaching and serving others"};
+const KD={13:"Karmic debt 13: success comes through steady, honest hard work, not shortcuts.",14:"Karmic debt 14: learning self-control and moderation with freedom.",16:"Karmic debt 16: learning humility; pride gets knocked down so something truer can grow.",19:"Karmic debt 19: learning to stand on your own without shutting others out."};
+const LS={1:"communication and expressing yourself",2:"intuition and sensitivity to others",3:"imagination and memory",4:"order, planning and practicality",5:"balance and emotional steadiness",6:"home, family and responsibility",7:"learning through experience, spiritual depth",8:"attention to detail and handling money",9:"ambition, idealism and drive"};
+
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const dsum=n=>String(n).split("").reduce((a,b)=>a+ +b,0);
+const chain=(n,km)=>{const c=[n];while(n>9&&!(km&&(n===11||n===22||n===33))){n=dsum(n);c.push(n)}return c};
+const red=(n,km)=>chain(n,km).at(-1);
+const root=n=>n>9?red(n):n;
+const parse=v=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||"");return m?{y:m[1],m:m[2],d:m[3]}:null};
+const MON=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const ord=d=>d+([11,12,13].includes(d)?"th":({1:"st",2:"nd",3:"rd"})[d%10]||"th");
+
+let store={};try{store=JSON.parse(localStorage.getItem("numerology-zero")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("numerology-zero",JSON.stringify(store))}catch(e){}};
+store.done=store.done||{};store.q=store.q||{c:0,t:0,s:0,b:0};
+if(store.me&&store.me.n==="Maya Rao"&&store.me.d==="1994-10-13")delete store.me;
+if(store.me){$("nm").value=store.me.n||"";$("dob").dataset.v=store.me.d||""}
+
+document.querySelectorAll(".dmy").forEach(el=>{const v=parse(el.dataset.v)||{y:"",m:"",d:""},id=el.id;
+ el.setAttribute("role","group");
+ el.innerHTML=`<input id="${id}-d" type="number" inputmode="numeric" min="1" max="31" placeholder="Day" aria-label="Day" value="${v.d?+v.d:""}"><select id="${id}-m" aria-label="Month"><option value=""${v.m?"":" selected"}>Month</option>${MON.map((n,i)=>`<option value="${i+1}"${i+1===+v.m?" selected":""}>${n}</option>`).join("")}</select><input id="${id}-y" type="number" inputmode="numeric" min="1900" max="2100" placeholder="Year" aria-label="Year" value="${v.y}">`});
+const dateOf=id=>{const d=+$(id+"-d").value,m=+$(id+"-m").value,y=+$(id+"-y").value;
+ if(!d||!m||!(y>=1000&&y<=9999)||d<1||d>new Date(y,m,0).getDate())return null;
+ return{y:String(y),m:String(m).padStart(2,"0"),d:String(d).padStart(2,"0")}};
+const mul=d=>red(+d.d);
+const bhaTotal=d=>dsum(d.d+d.m+d.y);
+const bha=d=>red(bhaTotal(d));
+/* Western life path: reduce day, month, year separately (keeping masters), then add */
+const isM=x=>x===11||x===22||x===33;
+const mOf=c=>c.find(isM);
+/* show a master number found anywhere in the chain as 11/2 */
+const fm=c=>{const x=mOf(c);return x?`${x}<span class="r">/${red(x)}</span>`:String(c.at(-1))};
+const fmt=c=>{const x=mOf(c);return x?`${x}/${red(x)}`:String(c.at(-1))};
+/* Western life path: reduce day, month, year separately (keeping masters), then add; also add every digit at once.
+   If either method lands on 11, 22 or 33, that master number is the Life Path. */
+function lifePath(d){const p=[+d.d,+d.m,+d.y].map(x=>red(x,true)),t=p[0]+p[1]+p[2],c=chain(t,true),a=chain(bhaTotal(d),true);
+ const v=isM(c.at(-1))?c.at(-1):isM(a.at(-1))?a.at(-1):c.at(-1);return{p,t,c,a,v,via:isM(c.at(-1))?"c":isM(a.at(-1))?"a":""}}
+
+/* letters */
+const CH={A:1,I:1,J:1,Q:1,Y:1,B:2,K:2,R:2,C:3,G:3,L:3,S:3,D:4,M:4,T:4,E:5,H:5,N:5,X:5,U:6,V:6,W:6,O:7,Z:7,F:8,P:8};
+const PY=c=>(c.charCodeAt(0)-65)%9+1;
+const VOW="AEIOU";
+const clean=s=>String(s).toUpperCase().replace(/[^A-Z]/g,"");
+const nameSum=(s,f,filter)=>clean(s).split("").filter(c=>!filter||filter(c)).reduce((a,c)=>a+f(c),0);
+function nameNums(s){const e=nameSum(s,PY),v=nameSum(s,PY,c=>VOW.includes(c)),k=nameSum(s,PY,c=>!VOW.includes(c));return{e,v,k,E:red(e,true),V:red(v,true),K:red(k,true)}}
+const kd=c=>c.find(x=>KD[x]);
+const HV={"א":1,"ב":2,"ג":3,"ד":4,"ה":5,"ו":6,"ז":7,"ח":8,"ט":9,"י":10,"כ":20,"ך":20,"ל":30,"מ":40,"ם":40,"נ":50,"ן":50,"ס":60,"ע":70,"פ":80,"ף":80,"צ":90,"ץ":90,"ק":100,"ר":200,"ש":300,"ת":400};
+const hebL=s=>String(s).split("").filter(c=>HV[c]);
+const gem=s=>hebL(s).reduce((a,c)=>a+HV[c],0);
+/* modern Israeli numerology (shown as a comment only): each letter reduced to one digit, master numbers kept */
+const ksm=c=>red(HV[c]);
+const isr=s=>{const L=hebL(s),t=L.reduce((a,c)=>a+ksm(c),0),c=chain(t,true);return{L,t,c,txt:`${L.map(ksm).join("+")} = ${c.join(" → ")}${isM(c.at(-1))?" (master number)":""}`}};
+const ISR=s=>`<b>Comment, modern Israeli numerology:</b> each letter counts as one digit (י=1, כ=2, ק=1) and 11, 22, 33 are kept. ${isr(s).txt}. Not yet confirmed against a full source.`;
+const LAT="These use Latin letters. To see them, type your name in English too, next to the Hebrew.";
+
+/* reduce lesson */
+function reducer(){const v=$("rn").value.replace(/\D/g,"");if(!v){$("rsteps").textContent="Type some digits.";return}
+ const c=chain(+v.slice(0,15),$("rkm").checked);
+ $("rsteps").innerHTML=c.map((x,i)=>`<span class="chip${i===c.length-1?" f":""}">${i<c.length-1&&String(x).length>1?String(x).split("").join("+"):x}</span>`).join(" → ")}
+$("rn").addEventListener("input",reducer);$("rkm").addEventListener("change",reducer);
+
+/* main chart */
+let ME=null;
+function chart(){const d=dateOf("dob"),n=$("nm").value;
+ store.me={n,d:d?`${d.y}-${d.m}-${d.d}`:store.me?.d};save();
+ if(!d){ME=null;$("dash").innerHTML=`<p style="grid-column:1/-1;font-size:20px">Enter your name and date of birth.</p>`;
+  ["cores","vmb","vgrid","dasha","pyout","lsgrid","lslines","lsmiss"].forEach(i=>$(i).innerHTML=`<p class="note">Enter your date of birth at the top to see this.</p>`);$("pyl").innerHTML="";chal(true);mobile();pyPlay();return}
+ const m=mul(d),b=bha(d),lp=lifePath(d),nn=nameNums(n),chs=nameSum(n,c=>CH[c]);
+ const pyr=pyCalc(+d.d,+d.m,new Date().getFullYear()),py=pyr.v;
+ ME={d,n,m,b,lp,nn,chs,py};
+ const has=clean(n).length>0,hb=hebL(n),g=gem(n),hs=!has&&hb.length?"needs Latin letters":null;
+ const mc=chain(+d.d),bc=chain(bhaTotal(d));
+ const T=[["Mulank","#vedic",m,N[m].p+" · day of birth"],["Bhagyank","#vedic",b,N[b].p+" · whole date"],["Life Path","#pythagorean",fm([lp.v]),isM(lp.v)?"master number":"Western, keeps 11/22/33"],["Birthday","#core",+d.d,"the day itself"],
+  ["Expression","#pythagorean",has?fm([nn.E]):"–",hs||"whole name"],["Soul Urge","#pythagorean",has?fm([nn.V]):"–",hs||"vowels"],["Personality","#pythagorean",has?fm([nn.K]):"–",hs||"consonants"],["Chaldean name","#chaldean",has?red(chs):"–",has?"compound "+chs:hs||"name by sound"]];
+ $("dash").innerHTML=T.map(t=>`<a href="${t[1]}"><span class="t">${t[0]}</span><span class="n">${t[2]}</span><small>${t[3]}</small></a>`).join("")+`<a href="#pythagorean" class="wide2"><span class="t">Personal Year ${new Date().getFullYear()}</span><span class="n">${py}</span><small>${py===33?PYM[6]:PYM[py]}</small></a><a href="#loshu" class="wide2"><span class="t">Lo Shu missing</span><span class="n" style="font-size:32px;padding:8px 0">${missing(lsDigits(d,false)).join(" ")||"none"}</span><small>squares to work on</small></a>`+(hb.length?`<a href="#kabbalah" class="wide4"><span class="t">Hebrew name, traditional gematria</span><span class="n">${g}${g>9?" → "+red(g):""}</span><small dir="rtl" style="text-align:right">${hb.join("")} = ${hb.map(c=>HV[c]).join(" + ")}</small><small style="margin-top:6px">${ISR(n)}</small></a>`:"");
+ cores();vedic();chal(true);pyth();loshu();mobile();pyFill();pyPlay();if(!hbTouched){$("hbn").value=hb.length?hb.join(""):"";heb()}}
+$("nm").addEventListener("input",chart);$("dob").addEventListener("input",chart);
+
+/* step player: shows a calculation one step at a time */
+const PLS={};
+const chipH=(x,f)=>`<span class="chip${f?" f":""}">${x}</span>`;
+const plus=n=>String(n).split("").join("+");
+/* steps that reduce n to one digit; km keeps 11, 22, 33 */
+function redSteps(n,km){const c=chain(n,km),out=[];
+ if(c.length===1)out.push({say:n>9&&km&&isM(n)?`${n} is a master number, so it stays as it is.`:`${n} is already one digit, so there's nothing to reduce.`,show:chipH(n,1)});
+ for(let i=1;i<c.length;i++){const last=i===c.length-1,v=c[i];
+  out.push({say:`${c[i-1]} has more than one digit, so add its digits together.${last?(isM(v)&&km?` ${v} is a master number, so stop here.`:" One digit left, so stop here."):" Still more than one digit, so go again."}`,show:`${chipH(plus(c[i-1]))} → ${chipH(v,last)}`})}
+ return out}
+function player(id,steps){const s=PLS[id]||(PLS[id]={n:0,t:null});s.steps=steps;if(s.n>steps.length)s.n=steps.length;plDraw(id)}
+function plDraw(id){const el=$(id),s=PLS[id];if(!el||!s)return;const S=s.steps,n=s.n;
+ el.innerHTML=`<ol class="pl" aria-live="polite">${S.map((x,i)=>`<li class="${i===n-1?"cur":""}"${i<n?"":" hidden"}><span class="say">${x.say}</span><div class="${x.wrap?"wraps":"steps"}">${x.show}</div></li>`).join("")}</ol>
+ <div class="plb"><button type="button" data-pl="next"${n>=S.length?" disabled":""}>${n?"Next step":"Start"}</button><button type="button" class="ghost" data-pl="play">Play</button><button type="button" class="ghost" data-pl="all"${n>=S.length?" disabled":""}>Show all</button><button type="button" class="ghost" data-pl="reset"${n?"":" disabled"}>Start over</button><span class="plc">Step ${n} of ${S.length}</span></div>`}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-pl]");if(!b)return;const el=b.closest(".player"),id=el.id,s=PLS[id],a=b.dataset.pl;
+ clearInterval(s.t);s.t=null;
+ if(a==="next")s.n=Math.min(s.steps.length,s.n+1);
+ else if(a==="all")s.n=s.steps.length;
+ else if(a==="reset")s.n=0;
+ else if(a==="play"){s.n=1;s.t=setInterval(()=>{if(s.n>=s.steps.length){clearInterval(s.t);s.t=null;return}s.n++;plDraw(id)},1300)}
+ plDraw(id);const f=$(id).querySelector(`[data-pl="${a==="reset"?"next":a}"]`);if(f&&!f.disabled)f.focus()});
+
+/* personal year, as Astroridhis's Personal Year calculator: birth day + birth month + each digit of the year, reduced, keeping 11 and 22 (33 read through its root, 6) */
+const PYM={1:"New Beginnings",2:"Patience & Partnership",3:"Expression & Growth",4:"Work & Foundation",5:"Change & Freedom",6:"Responsibility & Home",7:"Reflection & Wisdom",8:"Abundance & Achievement",9:"Completion & Release",11:"Illumination",22:"Master Building"};
+const pyCalc=(day,mon,y)=>{const t=day+mon+dsum(y),c=chain(t,true);return{t,c,v:c.at(-1)}};
+const pyMean=v=>v===33?`33, read through its root 6: ${PYM[6]}`:PYM[v];
+let pyTouched=false;
+function pyFill(){if(pyTouched||!ME)return;$("pyd").value=+ME.d.d;$("pym").value=+ME.d.m;if(!$("pyy").value)$("pyy").value=new Date().getFullYear()}
+function pyPlay(){const day=+$("pyd").value,mon=+$("pym").value,y=+$("pyy").value;
+ if(!(day>=1&&day<=31&&mon>=1&&mon<=12&&y>=1000&&y<=9999)){$("pyplayer").innerHTML=`<p class="note">Fill in a birth day, a birth month and a year.</p>`;$("pycycle").innerHTML="";return}
+ const r=pyCalc(day,mon,y),yd=String(y).split("");
+ const steps=[
+  {say:`Start with your birth day, as it is.`,show:chipH(day)},
+  {say:`Add your birth month.`,show:`${chipH(day)} + ${chipH(mon)}`},
+  {say:`Add each digit of the year ${y} separately.`,show:`${chipH(day)} + ${chipH(mon)} + ${yd.map(x=>chipH(x)).join(" + ")}`},
+  {say:`Add it all up.`,show:`${day} + ${mon} + ${yd.join(" + ")} = ${chipH(r.t,r.c.length===1)}`},
+  ...(r.c.length>1?redSteps(r.t,true):[]),
+  {say:`Your Personal Year for ${y}.`,show:`<b class="pyv">Year ${r.v}</b> <span>${pyMean(r.v)}</span>`}];
+ player("pyplayer",steps);
+ const Y=[];for(let k=y-4;k<=y+4;k++)Y.push(k);
+ $("pycycle").innerHTML=Y.map(k=>{const v=pyCalc(day,mon,k).v;return `<button type="button" class="${k===y?"on":""}" data-py="${k}" aria-pressed="${k===y}"><b>${v}</b><small>${k}</small></button>`}).join("")}
+["pyd","pym","pyy"].forEach(i=>$(i).addEventListener("input",()=>{if(i!=="pyy")pyTouched=true;pyPlay()}));
+$("pycycle").addEventListener("click",e=>{const b=e.target.closest("[data-py]");if(b){$("pyy").value=b.dataset.py;PLS.pyplayer&&(PLS.pyplayer.n=PLS.pyplayer.steps?.length||0);pyPlay();$("pycycle").querySelector(`[data-py="${b.dataset.py}"]`)?.focus()}});
+
+/* core numbers */
+/* Value meanings, quoted word for word: Vedic Life Path/Bhagyank 1–9, and the Western name-number table (Expression 1 is "The Pioneer"). Sources are listed in the footer. */
+const LPA={1:["The Leader","born to initiate, pioneer and lead with courage and independence"],2:["The Diplomat","gifted with sensitivity, cooperation and the art of harmony"],3:["The Creator","expressive, artistic and joyful; born to inspire through creativity"],4:["The Builder","disciplined, practical and reliable; here to create lasting foundations"],5:["The Freedom Seeker","adventurous, versatile and magnetic; driven by change and experience"],6:["The Nurturer","caring, responsible and loving; born to serve family and community"],7:["The Seeker","introspective, analytical and spiritually gifted; the eternal truth-seeker"],8:["The Powerhouse","ambitious, authoritative and success-driven; born for material mastery"],9:["The Humanitarian","compassionate, wise and universal; here to heal and uplift the world"]};
+const NMN={1:["The Leader","independent, ambitious, pioneering, strong-willed"],2:["The Diplomat","cooperative, sensitive, intuitive, peacemaker"],3:["The Communicator","creative, expressive, joyful, social"],4:["The Builder","practical, disciplined, reliable, hard-working"],5:["The Freedom-Seeker","adventurous, versatile, curious, dynamic"],6:["The Nurturer","loving, responsible, caring, harmonious"],7:["The Seeker","analytical, introspective, spiritual, wise"],8:["The Achiever","ambitious, business-minded, powerful, executive"],9:["The Humanitarian","compassionate, idealistic, generous, global"],11:["The Visionary (Master)","highly intuitive, inspirational, spiritual leader"],22:["The Master Builder","manifests great dreams into reality"],33:["The Master Teacher","ultimate compassion and teacher of humanity"]};
+const lc=s=>s.charAt(0).toLowerCase()+s.slice(1);
+const lpT=k=>LPA[k]?`<b>${LPA[k][0]}</b>: ${LPA[k][1]}.`:"";
+const nmT=(k,ex)=>NMN[k]?`<b>${ex&&k===1?"The Pioneer":NMN[k][0]}</b>: ${NMN[k][1]}.`:"";
+const mkT=k=>`<b>${N[k].word}</b>, ruled by ${N[k].p}: ${N[k].str.map(lc).join("; ")}.`;
+const lk=(u,t)=>`<a href="${u}">${t}</a>`;
+const N9=[1,2,3,4,5,6,7,8,9],N12=[...N9,11,22,33];
+const letSteps=(n,f,keep,word,tbl)=>{const L=clean(n).split(""),K=L.filter(keep),t=K.reduce((a,c)=>a+f(c),0);
+ return [{say:`Write out the name and give each letter its ${tbl} value.${word?` Only the ${word} count, so the other letters are greyed out.`:""}`,wrap:1,show:`<span class="letters">${L.map(c=>`<span class="${keep(c)?(word==="vowels"?"v":""):"dim"}">${c}<i>${f(c)}</i></span>`).join("")}</span>`},
+  {say:`Add the values${word?` of the ${word}`:""}.`,show:`${K.map(f).join(" + ")} = ${chipH(t,t<10||isM(t))}`},...(t>9?redSteps(t,true):[])]};
+
+function cores(){const {d,n,m,b,lp,nn}=ME,has=clean(n).length>0,hb=hebL(n),nm=esc(n.trim()||"your name"),miss=hb.length?LAT:"Type a name above.";
+ const C=[
+ {t:"Mulank",a:"Root number · from the day of birth",v:m,
+  stands:`Your basic nature: your personality and how you see yourself. It comes from the day you were born, so it's fixed at birth.`,
+  mean:mkT(m)+` More in <a href="#numbers">Step 3</a>.`,all:N9.map(k=>[k,mkT(k)]),me:m,
+  how:`Take only the day you were born and reduce it to one digit.`,ex:`Day ${+d.d}: ${chain(+d.d).join(" → ")}`,
+  steps:+d.d>9?[{say:`Take only the day you were born: the ${ord(+d.d)}.`,show:chipH(+d.d)},...redSteps(+d.d,false)]:[{say:`Take only the day you were born: the ${ord(+d.d)}. It's already one digit, so that's your Mulank.`,show:chipH(+d.d,1)}],
+  st:"Vedic"},
+ {t:"Bhagyank",a:"Destiny number in Indian usage · from the whole date",v:b,
+  stands:`The direction your life tends to take, with its opportunities and lessons. Vedic numerology reads it together with Mulank: whether the two are friendly or in conflict matters more than either one alone.`,
+  mean:lpT(b),all:N9.map(k=>[k,lpT(k)]),me:b,
+  how:`Add every digit of the day, month and year, then reduce to one digit.`,
+  steps:(()=>{const D=(d.d+d.m+d.y).split(""),t=bhaTotal(d);return [{say:`Write out every digit of your date of birth: day, month and year.`,show:D.map(x=>chipH(x)).join(" ")},{say:`Add all the digits together.`,show:`${D.join(" + ")} = ${chipH(t,t<10)}`},...(t>9?redSteps(t,false):[])]})(),ex:`${(d.d+d.m+d.y).split("").join("+")} = ${chain(bhaTotal(d)).join(" → ")}`,
+  st:"Vedic"},
+ {t:"Life Path",a:"Western reading of the whole date · keeps 11, 22, 33",v:fm([lp.v]),
+  stands:`Your core personality, natural talents, life mission and the challenges you are here to overcome. Western numerology keeps 11, 22 and 33 here as master numbers.`,
+  mean:isM(lp.v)?"":lpT(lp.v),all:N9.map(k=>[k,lpT(k)]),me:lp.v,
+  steps:(()=>{const D=(d.d+d.m+d.y).split(""),A=bhaTotal(d),pc=x=>chain(x,true).map((v,i,a)=>chipH(v,i===a.length-1)).join(" → ");return [
+   {say:`First way: reduce the day on its own.`,show:pc(+d.d)},{say:`Reduce the month on its own.`,show:pc(+d.m)},{say:`Reduce the year on its own.`,show:pc(+d.y)},
+   {say:`Add the three results.`,show:`${lp.p.join(" + ")} = ${chipH(lp.t,lp.t<10||isM(lp.t))}`},...(lp.t>9?redSteps(lp.t,true):[]),
+   {say:`Second way: add every digit of the date at once.`,show:`${D.join(" + ")} = ${chipH(A,A<10||isM(A))}`},...(A>9?redSteps(A,true):[]),
+   {say:isM(lp.c.at(-1))&&isM(lp.a.at(-1))?`Both ways land on the master number ${lp.v}, so ${lp.v} is your Life Path.`:lp.via?`The ${lp.via==="c"?"first":"second"} way lands on the master number ${lp.v}, so ${lp.v} is your Life Path.`:`Both ways give ${lp.v}, so that's your Life Path.`,show:chipH(lp.v,1)}]})(),
+  how:`Two common ways: reduce the day, month and year separately and add them, or add every digit at once. Stop at 11, 22 or 33. If either way lands on a master number, it counts.`,
+  ex:`Separately: ${+d.d} → ${lp.p[0]}, ${+d.m} → ${lp.p[1]}, ${d.y} → ${lp.p[2]}; ${lp.p.join("+")} = ${lp.c.join(" → ")}<br>All digits: ${lp.a.join(" → ")}`,
+  st:"Western"},
+ {t:"Birthday number",a:"The day of the month, unreduced",v:+d.d,
+  stands:`A specific natural talent or gift. It's simply the day of the month you were born.`,
+  how:`No calculation: born on the ${ord(+d.d)}, your Birthday number is ${+d.d}.`,ex:`Born on the ${ord(+d.d)}`,
+  st:"Western"},
+ {t:"Expression",a:"Destiny number in Western usage · every letter of the name",v:has?fm([nn.E]):"–",
+  stands:`The talents and abilities you came with, and how you naturally work and express yourself.`,
+  mean:has?nmT(nn.E,true):miss,all:N12.map(k=>[k,nmT(k,true)]),me:nn.E,
+  how:`Turn each letter of the full birth name into its Pythagorean value, add them, and reduce. Keep 11, 22 and 33.`,
+  steps:has?letSteps(n,PY,()=>true,"","Pythagorean"):null,ex:has?`${nm}: ${chain(nn.e,true).join(" → ")}`:miss,
+  st:"Western"},
+ {t:"Soul Urge",a:"Heart's Desire · vowels of the name",v:has?fm([nn.V]):"–",
+  stands:`Your inner motivation: what you long for and what truly satisfies you, often hidden from others.`,
+  mean:has?(nn.V?nmT(nn.V):"Your name has no vowels A, E, I, O or U."):miss,all:N12.map(k=>[k,nmT(k)]),me:nn.V,
+  how:`Add only the vowels A, E, I, O and U, then reduce. Keep 11, 22 and 33.`,
+  steps:has&&nn.V?letSteps(n,PY,c=>VOW.includes(c),"vowels","Pythagorean"):null,ex:has?`Vowels of ${nm}: ${clean(n).split("").filter(c=>VOW.includes(c)).map(PY).join("+")||0} = ${chain(nn.v,true).join(" → ")}`:miss,
+  st:"Western"},
+ {t:"Personality",a:"Outer self · consonants of the name",v:has?fm([nn.K]):"–",
+  stands:`Your outer self: the first impression you give, and the side you show before people know you well.`,
+  mean:has?(nn.K?nmT(nn.K):"Your name has no consonants."):miss,all:N12.map(k=>[k,nmT(k)]),me:nn.K,
+  how:`Add only the consonants, then reduce. Keep 11, 22 and 33.`,
+  steps:has&&nn.K?letSteps(n,PY,c=>!VOW.includes(c),"consonants","Pythagorean"):null,ex:has?`Consonants: ${clean(n).split("").filter(c=>!VOW.includes(c)).map(PY).join("+")||0} = ${chain(nn.k,true).join(" → ")}`:miss,
+  st:"Western"}
+ ];
+ if(hb.length){const g=gem(n);C.push({t:"Hebrew name",a:"Traditional gematria · every Hebrew letter",v:red(g),
+  stands:`The total of the letters of your Hebrew name, with traditional gematria values. The Kabbalah lesson (Step 4f) explains gematria.`,
+  how:`Add the value of each Hebrew letter (א 1 … ת 400), then reduce.`,
+  steps:[{say:`Write out the Hebrew letters and give each its gematria value.`,wrap:1,show:`<span class="letters" dir="rtl">${hb.map(c=>`<span>${c}<i>${HV[c]}</i></span>`).join("")}</span>`},{say:`Add the values.`,show:`${hb.map(c=>HV[c]).join(" + ")} = ${chipH(g,g<10)}`},...(g>9?redSteps(g,false):[])],ex:`<span dir="rtl">${hb.join("")}</span>: ${hb.map(c=>HV[c]).join("+")} = ${chain(g).join(" → ")}<br><span class="note">${ISR(n)}</span>`,
+  st:"Hebrew gematria"})}
+ $("cores").innerHTML=C.map(c=>`<div class="panel core"><span class="n">${c.v}</span><span class="stream">${c.st}</span><h3>${c.t}</h3><p class="aka">${c.a}</p>
+ <p class="lbl">What it stands for</p><p>${c.stands}</p>
+ ${c.mean?`<p class="lbl">Your value</p><p>${c.mean}</p>`:""}
+ ${c.all?`<details><summary>All values</summary><ul class="vals">${c.all.map(([k,t])=>`<li${k===c.me?' class="me"':""}><b class="k">${k}</b><span>${t}</span></li>`).join("")}</ul></details>`:""}
+ <details><summary>Work it out step by step</summary><p>${c.how}</p>${c.steps?`<div class="player" id="pl-${c.t.replace(/\W/g,"")}"></div>`:`<p class="ex">${c.ex}</p>`}</details></div>`).join("");C.forEach(c=>c.steps&&player("pl-"+c.t.replace(/\W/g,""),c.steps))}
+
+/* nine numbers tabs */
+let cur=1;const TABS=[1,2,3,4,5,6,7,8,9,"11 22 33","Karmic"];
+function tabs(){$("tabs").innerHTML=TABS.map(n=>`<button role="tab" aria-selected="${n===cur}" data-n="${n}" aria-label="${typeof n==="number"?"Number "+n:n}" style="${typeof n==="number"?"":"font-size:17px;font-family:Hind,sans-serif;font-weight:600"}">${n}</button>`).join("");
+ if(cur==="11 22 33"){$("numview").innerHTML=`<div class="num"><div><div class="big" style="font-size:clamp(70px,10vw,110px)">11 22 33</div></div><div><h3>Master numbers</h3><p>Western numerology doesn't reduce these when a total lands on them. Each is a stronger, more demanding version of its root. Vedic numerology always reduces them to 2, 4 and 6.</p><ul><li><b>11</b>, root 2 (Moon): ${W[11]}.</li><li><b>22</b>, root 4 (Rahu): ${W[22]}.</li><li><b>33</b>, root 6 (Venus): ${W[33]}.</li></ul><p>Rule of thumb for beginners: learn the root first. The master number adds intensity, not a different personality.</p></div></div>`;return}
+ if(cur==="Karmic"){$("numview").innerHTML=`<div class="num"><div><div class="big" style="font-size:clamp(70px,10vw,110px)">13 14 16 19</div></div><div><h3>Karmic debt numbers</h3><p>A Western idea. If a total passes through one of these on the way to a single digit, or you were born on that day, it's said to point to a lesson carried from the past.</p><ul>${[13,14,16,19].map(k=>`<li>${KD[k]}</li>`).join("")}</ul></div></div>`;return}
+ const x=N[cur];
+ $("numview").innerHTML=`<div class="num"><div><div class="big">${cur}</div><h3>${x.word}</h3><p>Ruled by ${x.p} (${x.hi}). Mulank ${cur} if born on the ${x.days.join(", ")} of any month.</p>
+ <div class="facts"><div><span>Lucky day</span>${x.day}</div><div><span>Gemstone</span>${x.gem}</div><div><span>Friendly numbers</span>${x.f.join(", ")}</div><div><span>Difficult numbers</span>${x.c.join(", ")}</div><div><span>Lucky colours</span>${x.col.map(c=>`<i class="sw" style="background:${c[1]}"></i>${c[0]}`).join("<br>")}</div></div></div>
+ <div><h3>Strengths</h3><ul>${x.str.map(s=>`<li>${s}</li>`).join("")}</ul><h3>Watch out for</h3><ul>${x.weak.map(s=>`<li>${s}</li>`).join("")}</ul><h3>Work and love</h3><p>${x.work} ${x.love}</p><h3>Remedies</h3><ul>${x.rem.map(s=>`<li>${s}</li>`).join("")}</ul></div></div>`}
+$("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b){const v=b.dataset.n;cur=isNaN(+v)?v:+v;tabs()}});
+$("tabs").addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){const i=(TABS.indexOf(cur)+(e.key==="ArrowRight"?1:TABS.length-1))%TABS.length;cur=TABS[i];tabs();$("tabs").children[i].focus()}});
+
+/* grids */
+const LO=[4,9,2,3,5,7,8,1,6],VG=[3,1,9,6,7,5,2,8,4];
+const count=ds=>{const c={};ds.forEach(x=>{if(x>0)c[x]=(c[x]||0)+1});return c};
+const missing=ds=>{const c=count(ds);return [1,2,3,4,5,6,7,8,9].filter(n=>!c[n])};
+function box(layout,ds){const c=count(ds);return `<div class="box" role="img" aria-label="Grid: ${layout.map(n=>c[n]?String(n).repeat(c[n]):"empty").join(", ")}">${layout.map(n=>c[n]?`<div>${String(n).repeat(c[n])}<small>${N[n].p}</small></div>`:`<div class="miss">${n}<small>missing</small></div>`).join("")}</div>`}
+function lsDigits(d,x){const ds=(d.d+d.m+d.y).split("").map(Number);if(x)ds.push(mul(d),bha(d));return ds}
+function vedic(){const {d,m,b}=ME;
+ $("vmb").innerHTML=`<div class="steps"><span>Mulank:</span>${chain(+d.d).map((x,i,a)=>`<span class="chip${i===a.length-1?" f":""}">${x}</span>`).join(" → ")}<span>${N[m].p}</span></div><div class="steps"><span>Bhagyank:</span><span class="chip">${(d.d+d.m+d.y).split("").join("+")}</span> → ${chain(bhaTotal(d)).map((x,i,a)=>`<span class="chip${i===a.length-1?" f":""}">${x}</span>`).join(" → ")}<span>${N[b].p}</span></div><p>For your Mulank ${m}, the Bhagyank ${b} is <b>${m===b?"the same number, which doubles its qualities":N[m].f.includes(b)?"a friendly number":N[m].c.includes(b)?"a difficult number":"neutral"}</b>.</p>`;
+ const vd=[...d.d.split(""),...d.m.split(""),...d.y.slice(2).split("")].map(Number);vd.push(m,b);
+ $("vgrid").innerHTML=box(VG,vd)+`<p class="note">Digits used: ${vd.filter(x=>x).join(", ")}.</p>`;
+ /* mahadasha */
+ const by=+d.y,now=new Date(),age=(now-new Date(by,+d.m-1,+d.d))/31557600000;let s=0,n=m,rows=[];
+ while(s<Math.max(age+15,45)){rows.push([s,s+n,n]);s+=n;n=n%9+1}
+ const mx=Math.max(...rows.map(r=>r[2]));
+ $("dasha").innerHTML=`<div class="tl">${rows.map(r=>`<div class="${age>=r[0]&&age<r[1]?"now":""}"><span>Age ${r[0]}–${r[1]}</span><i style="width:${Math.max(30,r[2]/mx*100)}%">${r[2]} · ${N[r[2]].p}</i></div>`).join("")}</div>`}
+
+/* chaldean */
+$("chtab").innerHTML=[1,2,3,4,5,6,7,8,9].map(n=>`<div><b>${n}</b>${Object.keys(CH).filter(k=>CH[k]===n).join(" ")||"none"}</div>`).join("");
+let chTouched=false;
+function chal(fromChart){if(fromChart&&!chTouched)$("chn").value=$("nm").value;
+ const s=$("chn").value,L=clean(s).split("");
+ $("chl").innerHTML=L.map(c=>`<span>${c}<i>${CH[c]}</i></span>`).join("");
+ if(!L.length){$("chs").textContent=hebL(s).length?"Chaldean values are for Latin letters. Hebrew names are read with gematria in the Kabbalah lesson, or type the English spelling here.":"Type a name.";$("chm").textContent="";return}
+ const t=L.reduce((a,c)=>a+CH[c],0),c=chain(t),r=c.at(-1);
+ $("chs").innerHTML=`<span class="chip">${L.map(c=>CH[c]).join("+")}</span> → ${c.map((x,i)=>`<span class="chip${i===c.length-1?" f":""}">${x}</span>`).join(" → ")}`;
+ const {m,b}=ME||{};const rel=k=>k===r?"the same number":N[k].f.includes(r)?"friendly":N[k].c.includes(r)?"difficult":"neutral";
+ $("chm").innerHTML=`Compound number <b>${t}</b>, name number <b>${r}</b> (${N[r].p}).`+(m?` For your Mulank ${m} it is <b>${rel(m)}</b>, and for your Bhagyank ${b} it is <b>${rel(b)}</b>.`:"")}
+$("chn").addEventListener("input",()=>{chTouched=true;chal()});
+
+/* pythagorean */
+$("pytab").innerHTML=[1,2,3,4,5,6,7,8,9].map(n=>`<div><b>${n}</b>${"ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").filter(c=>PY(c)===n).join(" ")}</div>`).join("");
+function pyth(){const {d,n,lp,nn,py}=ME,L=clean(n).split("").filter(Boolean);
+ $("pyl").innerHTML=L.map(c=>`<span class="${VOW.includes(c)?"v":""}">${c}<i>${PY(c)}</i></span>`).join("")||`<p>${hebL(n).length?LAT+" Your Hebrew name is read with gematria in the Kabbalah lesson.":"Type your name at the top."}</p>`;
+ const y=new Date().getFullYear();
+ const R=[["Life Path",lp.via==="a"?lp.a:lp.c,`${lp.p.join("+")} = ${lp.c.join(" → ")}; all digits ${lp.a.join(" → ")}`],L.length&&["Expression",chain(nn.e,true),chain(nn.e,true).join(" → ")],L.length&&["Soul Urge",chain(nn.v,true),chain(nn.v,true).join(" → ")],L.length&&["Personality",chain(nn.k,true),chain(nn.k,true).join(" → ")],["Personal Year "+y,pyCalc(+d.d,+d.m,y).c,`${+d.d}+${+d.m}+${String(y).split("").join("+")} = ${pyCalc(+d.d,+d.m,y).c.join(" → ")}`]].filter(Boolean);
+ $("pyout").innerHTML=`<div class="lines">${R.map(r=>{const v=r[1].at(-1),k=kd(r[1]);return `<div class="${[11,22,33].includes(v)?"s":""}"><b>${r[0]}: ${v}</b><span>${r[2]}</span>${[11,22,33].includes(v)?"<span>master number</span>":""}${k?`<span>passes ${k}: karmic debt</span>`:""}</div>`}).join("")}</div>`}
+
+/* lo shu */
+const PL=[["Mental plane",[4,9,2]],["Emotional plane",[3,5,7]],["Practical plane",[8,1,6]],["Thought plane",[4,3,8]],["Will plane",[9,5,1]],["Action plane",[2,7,6]],["Diagonal of determination",[4,5,6]],["Diagonal of spirituality",[2,5,8]]];
+function loshu(){const ds=lsDigits(ME.d,$("lsx").checked),c=count(ds);
+ $("lsgrid").innerHTML=box(LO,ds);
+ const L=PL.map(p=>{const h=p[1].filter(n=>c[n]).length;return h===3?`<div class="s"><b>${p[0]} (${p[1].join("-")})</b> full: a natural strength</div>`:h===0?`<div class="w"><b>${p[0]} (${p[1].join("-")})</b> empty: a lesson to work on</div>`:""}).join("");
+ $("lslines").innerHTML=L||`<div>No full or empty lines. Your planes are partly filled, which is the most common pattern.</div>`;
+ const mi=missing(ds),rep=Object.keys(c).filter(k=>c[k]>1);
+ $("lsmiss").innerHTML=(mi.length?`<ul>${mi.map(n=>`<li><b>${n}</b> (${N[n].p}): ${LS[n]} takes conscious effort.</li>`).join("")}</ul>`:`<p>Nothing is missing.</p>`)+(rep.length?`<p><b>Repeated:</b> ${rep.map(k=>`${k} × ${c[k]} strengthens ${LS[k]}`).join("; ")}.</p>`:"")}
+$("lsx").addEventListener("change",loshu);
+
+/* mobile */
+function mobile(){const v=$("mob").value.replace(/\D/g,"");if(v.length<4){$("mobs").textContent="Type at least four digits.";$("mobl").innerHTML="";return}
+ const c=chain(dsum(v)),r=c.at(-1),{m,b}=ME||{};
+ $("mobs").innerHTML=`<span class="chip">${v.split("").join("+")}</span> → ${c.map((x,i)=>`<span class="chip${i===c.length-1?" f":""}">${x}</span>`).join(" → ")}<span>${N[r].p}</span>`;
+ const out=[];
+ if(m){[["Mulank",m],["Bhagyank",b]].forEach(([t,k])=>{const s=k===r||N[k].f.includes(r)?"s":N[k].c.includes(r)?"w":"";out.push(`<div class="${s}"><b>Total ${r} vs your ${t} ${k}</b> ${k===r?"same number: good":s==="s"?"friendly: good":s==="w"?"difficult: usually avoided":"neutral"}</div>`)})}
+ out.push(`<div><b>Last digit ${v.at(-1)}</b> ${+v.at(-1)?N[v.at(-1)].p+", which colours every call":"a zero, read as a weak ending"}</div>`);
+ if(/00/.test(v))out.push(`<div class="w"><b>Double zero</b> two or more zeros in a row, read as an empty spot</div>`);
+ const rr=v.match(/(\d)\1\1+/g);if(rr)rr.forEach(x=>out.push(`<div class="${/^(4|8)\1{3,}$/.test(x)?"w":""}"><b>Repeat ${x}</b> amplifies ${+x[0]?N[x[0]].p:"emptiness"}${/^(4|8)\1{3,}$/.test(x)?", usually flagged":""}</div>`));
+ $("mobl").innerHTML=out.join("")}
+$("mob").addEventListener("input",mobile);
+
+/* kabbalah */
+const HB=[["א","Aleph",1],["ב","Bet",2],["ג","Gimel",3],["ד","Dalet",4],["ה","He",5],["ו","Vav",6],["ז","Zayin",7],["ח","Chet",8],["ט","Tet",9],["י","Yod",10],["כ","Kaf",20],["ל","Lamed",30],["מ","Mem",40],["נ","Nun",50],["ס","Samekh",60],["ע","Ayin",70],["פ","Pe",80],["צ","Tsadi",90],["ק","Qof",100],["ר","Resh",200],["ש","Shin",300],["ת","Tav",400]];
+let hbTouched=false;
+$("heb").innerHTML=HB.map((h,i)=>`<button data-i="${i}" aria-label="${h[1]}, ${h[2]}"><b>${h[0]}</b><small>${h[1]} ${h[2]}</small></button>`).join("");
+function heb(){const L=hebL($("hbn").value);if(!L.length){$("hebw").textContent="Type or tap Hebrew letters.";return}const t=gem(L.join(""));
+ $("hebw").innerHTML=`<span class="chip" style="font-size:28px">${L.join("")}</span><span dir="ltr">= ${L.map(c=>HV[c]).join(" + ")} = <b>${t}</b>${t>9?", reduced "+chain(t).join(" → "):""}${t>9?` (${N[red(t)].p})`:` (${N[t].p})`}</span><p class="note" dir="ltr" style="flex-basis:100%;text-align:left">${ISR(L.join(""))}</p>`}
+$("hbn").addEventListener("input",()=>{hbTouched=true;heb()});
+$("heb").addEventListener("click",e=>{const b=e.target.closest("button");if(b){hbTouched=true;$("hbn").value+=HB[+b.dataset.i][0];heb()}});
+$("hebc").addEventListener("click",()=>{hbTouched=true;$("hbn").value="";heb()});
+$("hebb").addEventListener("click",()=>{hbTouched=true;$("hbn").value=[...$("hbn").value].slice(0,-1).join("");heb()});
+
+/* compatibility */
+const rel=(a,b)=>N[a].f.includes(b)?["friendly",2]:N[a].c.includes(b)?["difficult",0]:["neutral",1];
+function match(){const A=dateOf("ma"),B=dateOf("mb");if(!A||!B){$("mv").textContent="Enter both dates.";return}
+ const a=mul(A),b=mul(B),r1=rel(a,b),r2=rel(b,a),sc=(r1[1]+r2[1])*25;
+ const sum=sc>=75?"A strong pairing by Mulank.":sc>=50?"Workable: neither side clashes badly.":"A pairing that needs patience on both sides.";
+ $("mv").innerHTML=`<p>A is Mulank <b>${a}</b> (${N[a].p}); B is Mulank <b>${b}</b> (${N[b].p}).</p><p>For ${a}, ${b} is <b>${r1[0]}</b>. For ${b}, ${a} is <b>${r2[0]}</b>.</p><div class="bar"><i style="width:${sc}%"></i></div><p>${sum}</p>`}
+["ma","mb"].forEach(i=>$(i).addEventListener("input",match));
+
+/* quiz */
+const rnd=n=>Math.floor(Math.random()*n);
+const shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+const pick=(right,pool)=>shuf([right,...shuf([...new Set(pool)].filter(x=>x!==right)).slice(0,3)]);
+const randDate=()=>{const y=1950+rnd(60),m=1+rnd(12),d=1+rnd(28);return{y:String(y),m:String(m).padStart(2,"0"),d:String(d).padStart(2,"0")}};
+const nums=[1,2,3,4,5,6,7,8,9];const AZ="ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+const gens=[
+ ()=>{const d=randDate(),a=mul(d);return{q:`Mulank of someone born on ${+d.d}-${+d.m}-${d.y}?`,a,o:pick(a,nums),why:`Only the day counts: ${chain(+d.d).join(" → ")}.`}},
+ ()=>{const d=randDate(),a=bha(d);return{q:`Bhagyank of ${d.d}-${d.m}-${d.y}?`,a,o:pick(a,nums),why:`${(d.d+d.m+d.y).split("").join("+")} = ${chain(bhaTotal(d)).join(" → ")}.`}},
+ ()=>{const d=randDate(),l=lifePath(d),a=l.v;return{q:`Western Life Path of ${d.d}-${d.m}-${d.y}?`,a,o:pick(a,[...nums,11,22,33]),why:`${+d.d} → ${l.p[0]}, ${+d.m} → ${l.p[1]}, ${d.y} → ${l.p[2]}; ${l.p.join("+")} = ${l.c.join(" → ")}; all digits ${l.a.join(" → ")}.`}},
+ ()=>{const n=1+rnd(9);return{q:`Which planet rules number ${n}?`,a:N[n].p,o:pick(N[n].p,nums.map(k=>N[k].p)),why:`${n} is ${N[n].p} (${N[n].hi}).`}},
+ ()=>{const n=1+rnd(9);return{q:`Gemstone for number ${n}?`,a:N[n].gem.split(" (")[0].split(",")[0],o:pick(N[n].gem.split(" (")[0].split(",")[0],nums.map(k=>N[k].gem.split(" (")[0].split(",")[0])),why:`${n}: ${N[n].gem}.`}},
+ ()=>{const n=[1,2,3,5,6,8,9][rnd(7)];return{q:`Lucky day for number ${n}?`,a:N[n].day,o:pick(N[n].day,["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"]),why:`${n} (${N[n].p}): ${N[n].day}.`}},
+ ()=>{const n=1+rnd(9),f=N[n].f[rnd(N[n].f.length)],bad=nums.filter(k=>!N[n].f.includes(k)&&k!==n);return{q:`Which is a friendly number for ${n}?`,a:f,o:shuf([f,...shuf(bad).slice(0,3)]),why:`${n}'s friends are ${N[n].f.join(", ")}.`}},
+ ()=>{const c=AZ[rnd(26)],a=PY(c);return{q:`Pythagorean value of the letter ${c}?`,a,o:pick(a,nums),why:`Letters run 1 to 9 and repeat: ${c} = ${a}.`}},
+ ()=>{const c=AZ[rnd(26)],a=CH[c];return{q:`Chaldean value of the letter ${c}?`,a,o:pick(a,[1,2,3,4,5,6,7,8]),why:`Chaldean groups by sound and has no 9: ${c} = ${a}.`}},
+ ()=>{const i=rnd(9),pos=["top left","top middle","top right","middle left","centre","middle right","bottom left","bottom middle","bottom right"];return{q:`In the Lo Shu square, which number sits ${pos[i]}?`,a:LO[i],o:pick(LO[i],nums),why:`The square is 4 9 2 / 3 5 7 / 8 1 6.`}},
+ ()=>{const c=[[11,"2"],[22,"4"],[33,"6"]][rnd(3)];return{q:`Master number ${c[0]} is a stronger form of which number?`,a:c[1],o:pick(c[1],["1","2","3","4","5","6","7","8","9"]),why:`${c[0]} → ${String(c[0]).split("").join("+")} = ${c[1]}.`}}
+];
+let Q;
+function score(){const q=store.q;$("sc").textContent=q.c;$("st").textContent=q.t;$("ss").textContent=q.s;$("sb").textContent=q.b;$("sbar").style.width=Math.min(100,q.s*20)+"%"}
+function ask(){Q=gens[rnd(gens.length)]();$("qq").textContent=Q.q;$("qf").textContent="";$("qo").innerHTML=Q.o.map((o,i)=>`<button data-i="${i}">${esc(o)}</button>`).join("")}
+$("qo").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||Q.answered)return;Q.answered=1;const ok=String(Q.o[+b.dataset.i])===String(Q.a);
+ const q=store.q;q.t++;if(ok){q.c++;q.s++;q.b=Math.max(q.b,q.s)}else q.s=0;if(q.s>=5)store.done.quiz=1;
+ [...$("qo").children].forEach((x,i)=>{if(String(Q.o[i])===String(Q.a))x.className="ok";else if(x===b)x.className="no"});
+ $("qf").textContent=(ok?"Right. ":"Not quite. ")+Q.why;save();score();marks()});
+$("qn").addEventListener("click",ask);
+
+/* progress */
+function marks(){document.querySelectorAll("nav a[data-l]").forEach(a=>a.classList.toggle("done",!!store.done[a.dataset.l]));
+ document.querySelectorAll("[data-done]").forEach(b=>b.textContent=store.done[b.dataset.done]?"Done ✓ (tap to undo)":"Mark lesson done")}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-done]");if(b){const k=b.dataset.done;store.done[k]=!store.done[k];save();marks()}});
+$("reset").addEventListener("click",()=>{store.done={};store.q={c:0,t:0,s:0,b:0};save();score();marks()});
+
+$("pyy").value=new Date().getFullYear();reducer();chart();tabs();heb();match();ask();score();marks();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
