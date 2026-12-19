@@ -84,9 +84,22 @@ button.ghost{background:transparent;color:inherit;border:2px solid currentColor}
 .facts span{display:block;font-size:13px;opacity:.75}
 .cmp{margin-top:6px}.cmp h3{margin-bottom:8px}
 .cr{display:grid;grid-template-columns:7.2em repeat(9,minmax(0,1fr));gap:4px;align-items:center;margin-bottom:5px}
-.cr b{font-weight:600;line-height:1.1}.cr b .stream{margin:0}.cr small{display:block;font-size:12px;font-weight:400;opacity:.8;margin-top:3px}
-.cr i,.lg i{font-style:normal;display:grid;place-items:center;height:36px;border-radius:8px;font-weight:600;font-size:15px;background:#ffffff12}
-.cr i.g,.lg i.g{background:var(--ok);color:#fff}.cr i.r,.lg i.r{background:var(--ver);color:#fff}
+.cr b{font-weight:600;line-height:1.1;font-size:15px}.cr small{display:block;font-size:12px;font-weight:400;opacity:.8;margin-top:3px}
+.cr a,.lg i{font-style:normal;display:grid;place-items:center;height:36px;border-radius:8px;font-weight:600;font-size:15px;background:var(--pale);color:inherit;text-decoration:none}
+.alt .cr a,.alt .lg i{background:#ffffff12}
+.cr a.g,.lg i.g,.alt .cr a.g,.alt .lg i.g{background:var(--ok);color:#fff}.cr a.r,.lg i.r,.alt .cr a.r,.alt .lg i.r{background:var(--ver);color:#fff}
+.cmp .stream{margin:0 0 8px}
+a.nl{color:inherit;text-decoration:underline dotted;text-decoration-thickness:1.5px;text-underline-offset:3px}
+a.nl:hover{text-decoration-style:solid}
+.lines a.rl{color:inherit;font-weight:600;text-decoration:none;border-bottom:1.5px dotted currentColor}
+.core a.n{text-decoration:none}
+.clinks{display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 0 4px;font-size:15px}
+.clinks a{color:var(--ver);font-weight:600;text-decoration:none}
+.lpf h4{margin:12px 0 4px;font-size:15px}.lpf ul{margin:0 0 6px;padding-left:1.2em}.lpf table{border-collapse:collapse;font-size:14px}.lpf td{padding:3px 10px 3px 0;vertical-align:top}
+.flash{animation:fl 1.8s ease-out}
+@keyframes fl{0%,40%{box-shadow:0 0 0 4px var(--saf)}100%{box-shadow:0 0 0 4px transparent}}
+@media(prefers-reduced-motion:reduce){.flash{animation:none;box-shadow:0 0 0 4px var(--saf)}}
+#back{position:fixed;left:16px;bottom:16px;z-index:6;background:var(--saf);color:#2a0f2e;border:0;border-radius:999px;padding:12px 18px;font:600 15px Hind,system-ui,sans-serif;box-shadow:0 4px 16px #0005;cursor:pointer;min-height:44px}
 .lg{font-size:14px;opacity:.85;margin:6px 0 0}.lg i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin:0 3px 0 8px}.lg i:first-child{margin-left:0}
 ul{padding-left:1.2em;margin:.3em 0 1em}li{margin:.2em 0}
 .sw{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:4px;border:1px solid #fff6}
@@ -291,7 +304,7 @@ footer{font-size:15px}
   <button class="ghost" data-done="chaldean">Mark lesson done</button>
  </div>
  <div class="panel">
-  <h3>Your Chaldean name number</h3>
+  <h3 id="ch-home">Your Chaldean name number</h3>
   <label for="chn">Name to check</label>
   <input id="chn" class="wide" autocomplete="off">
   <div class="letters" id="chl"></div>
@@ -311,7 +324,7 @@ footer{font-size:15px}
    <li><b>Master numbers.</b> If a total lands on 11, 22 or 33, keep it. It's read as a stronger version of 2, 4 or 6.</li>
    <li><b>Karmic debt numbers.</b> If a total passes through 13, 14, 16 or 19 before you reduce it, that's a lesson you're said to carry: 13 hard work, 14 self-control, 16 humility, 19 independence without selfishness.</li>
   </ul>
-  <h3>Personal Year</h3>
+  <h3 id="py-home">Personal Year</h3>
   <span class="stream">Western</span>
   <p>Numerology reads life in nine-year cycles. Your <b>Personal Year</b> number shows where you are in that cycle, and the theme of a calendar year for you.</p>
   <div class="panel pyp">
@@ -350,7 +363,7 @@ footer{font-size:15px}
   <label><input type="checkbox" id="lsx" style="min-height:auto;width:20px;height:20px;vertical-align:-4px"> Also add Mulank and Bhagyank (many Vedic numerologists do)</label>
   <div id="lsgrid"></div>
   <div class="lines" id="lslines"></div>
-  <h3>Missing numbers</h3>
+  <h3 id="ls-home">Missing numbers</h3>
   <div id="lsmiss"></div>
  </div>
 </div></section>
@@ -450,15 +463,15 @@ footer{font-size:15px}
  <ul>
   <li><a href="https://www.youtube.com/watch?v=lb74T1Tc80c">Arun Pandit, Learn Full Numerology Course in 45 Minutes Only!</a>: the nine numbers, their planets, friendly and difficult numbers, remedies and compatibility.</li>
   <li><a href="https://astroarunpandit.org/blogs/mulank-1/">Arun Pandit, Mulank 1 to 9</a> and <a href="https://astroarunpandit.org/blogs/mulank-vs-bhagyank/">Mulank vs Bhagyank</a>: what Mulank and Bhagyank stand for, and the nature of each Mulank.</li>
+  <li><a href="https://astroridhis.com/astrology/life-path/">Astroridhis, Life Path numbers</a>: the meaning of each whole-date value, 1 to 9.</li>
+  <li>Astroridhis, Life Path <a href="https://astroridhis.com/astrology/life-path-1/">1</a>, <a href="https://astroridhis.com/astrology/life-path-2/">2</a>, <a href="https://astroridhis.com/astrology/life-path-3/">3</a>, <a href="https://astroridhis.com/astrology/life-path-4/">4</a>, <a href="https://astroridhis.com/astrology/life-path-5/">5</a>, <a href="https://astroridhis.com/astrology/life-path-6/">6</a>, <a href="https://astroridhis.com/astrology/life-path-7/">7</a>, <a href="https://astroridhis.com/astrology/life-path-8/">8</a>, <a href="https://astroridhis.com/astrology/life-path-9/">9</a>: strengths, weaknesses, work, love, lucky factors, and which Life Path numbers match well as partners.</li>
   <li><a href="https://astroridhis.com/numerology/vedic-numerology-calculator/">Astroridhis, Vedic numerology calculator</a>: the Vedic grid and life periods.</li>
  </ul>
  <h3>Western (Pythagorean) numerology</h3>
  <ul>
-  <li><a href="https://astroridhis.com/astrology/life-path/">Astroridhis, Life Path numbers</a>: the meaning of each whole-date value, 1 to 9.</li>
   <li><a href="https://astroridhis.com/numerology/learn-numerology/">Astroridhis, Learn numerology</a>: the core numbers and the order of lessons.</li>
   <li>Astroridhis, <a href="https://astroridhis.com/numerology/expression-number-calculator/">Expression</a>, <a href="https://astroridhis.com/numerology/soul-urge-number-calculator/">Soul Urge</a> and <a href="https://astroridhis.com/numerology/personality-number-calculator/">Personality</a> numbers: what each name number stands for, and the meaning of each value.</li>
   <li><a href="https://astroridhis.com/numerology/personal-year-calculator/">Astroridhis, Personal Year calculator</a>: the Personal Year and the name of each year.</li>
-  <li>Astroridhis, Life Path <a href="https://astroridhis.com/astrology/life-path-1/">1</a>, <a href="https://astroridhis.com/astrology/life-path-2/">2</a>, <a href="https://astroridhis.com/astrology/life-path-3/">3</a>, <a href="https://astroridhis.com/astrology/life-path-4/">4</a>, <a href="https://astroridhis.com/astrology/life-path-5/">5</a>, <a href="https://astroridhis.com/astrology/life-path-6/">6</a>, <a href="https://astroridhis.com/astrology/life-path-7/">7</a>, <a href="https://astroridhis.com/astrology/life-path-8/">8</a>, <a href="https://astroridhis.com/astrology/life-path-9/">9</a>: which Life Path numbers match well as partners, and which are difficult.</li>
  </ul>
  <h3>Lo Shu</h3>
  <ul>
@@ -466,6 +479,7 @@ footer{font-size:15px}
  </ul>
  <button class="ghost" id="reset">Reset my progress</button>
 </div></footer>
+<button id="back" hidden>← Back to where you were</button>
 
 <script>
 {
@@ -543,6 +557,9 @@ function reducer(){const v=$("rn").value.replace(/\D/g,"");if(!v){$("rsteps").te
  $("rsteps").innerHTML=c.map((x,i)=>`<span class="chip${i===c.length-1?" f":""}">${i<c.length-1&&String(x).length>1?String(x).split("").join("+"):x}</span>`).join(" → ")}
 $("rn").addEventListener("input",reducer);$("rkm").addEventListener("change",reducer);
 
+/* links: every number leads to what it means */
+const numHref=k=>(k=+k,k>=1&&k<=9?"#n-"+k:[11,22,33].includes(k)?"#n-master":null);
+const nl=(k,t)=>{const h=numHref(k);return h?`<a class="nl" href="${h}">${t??k}</a>`:(t??k)};
 /* main chart */
 let ME=null;
 function chart(){const d=dateOf("dob"),n=$("nm").value;
@@ -554,11 +571,22 @@ function chart(){const d=dateOf("dob"),n=$("nm").value;
  ME={d,n,m,b,lp,nn,chs,py};
  const has=clean(n).length>0,hb=hebL(n),g=gem(n),hs=!has&&hb.length?"needs Latin letters":null;
  const mc=chain(+d.d),bc=chain(bhaTotal(d));
- const T=[["Mulank","#vedic",m,N[m].p+" · day of birth"],["Bhagyank","#vedic",b,N[b].p+" · whole date"],["Life Path","#pythagorean",fm([lp.v]),isM(lp.v)?"master number":"Western, keeps 11/22/33"],["Birthday","#core",+d.d,"the day itself"],
-  ["Expression","#pythagorean",has?fm([nn.E]):"–",hs||"whole name"],["Soul Urge","#pythagorean",has?fm([nn.V]):"–",hs||"vowels"],["Personality","#pythagorean",has?fm([nn.K]):"–",hs||"consonants"],["Chaldean name","#chaldean",has?red(chs):"–",has?"compound "+chs:hs||"name by sound"]];
- $("dash").innerHTML=T.map(t=>`<a href="${t[1]}"><span class="t">${t[0]}</span><span class="n">${t[2]}</span><small>${t[3]}</small></a>`).join("")+`<a href="#pythagorean" class="wide2"><span class="t">Personal Year ${new Date().getFullYear()}</span><span class="n">${py}</span><small>${py===33?PYM[6]:PYM[py]}</small></a><a href="#loshu" class="wide2"><span class="t">Lo Shu missing</span><span class="n" style="font-size:32px;padding:8px 0">${missing(lsDigits(d,false)).join(" ")||"none"}</span><small>squares to work on</small></a>`+(hb.length?`<a href="#kabbalah" class="wide4"><span class="t">Hebrew name, traditional gematria</span><span class="n">${g}${g>9?" → "+red(g):""}</span><small dir="rtl" style="text-align:right">${hb.join("")} = ${hb.map(c=>HV[c]).join(" + ")}</small><small style="margin-top:6px">${ISR(n)}</small></a>`:"");
+ const T=[["Mulank","#c-mulank",m,N[m].p+" · day of birth"],["Bhagyank","#c-bhagyank",b,N[b].p+" · whole date"],["Life Path","#c-lifepath",fm([lp.v]),isM(lp.v)?"master number":"whole date, keeps 11/22/33"],["Birthday","#c-birthday",+d.d,"the day itself"],
+  ["Expression","#c-expression",has?fm([nn.E]):"–",hs||"whole name"],["Soul Urge","#c-soulurge",has?fm([nn.V]):"–",hs||"vowels"],["Personality","#c-personality",has?fm([nn.K]):"–",hs||"consonants"],["Chaldean name","#ch-home",has?red(chs):"–",has?"compound "+chs:hs||"name by sound"]];
+ $("dash").innerHTML=T.map(t=>`<a href="${t[1]}"><span class="t">${t[0]}</span><span class="n">${t[2]}</span><small>${t[3]}</small></a>`).join("")+`<a href="#py-home" class="wide2"><span class="t">Personal Year ${new Date().getFullYear()}</span><span class="n">${py}</span><small>${py===33?PYM[6]:PYM[py]}</small></a><a href="#ls-home" class="wide2"><span class="t">Lo Shu missing</span><span class="n" style="font-size:32px;padding:8px 0">${missing(lsDigits(d,false)).join(" ")||"none"}</span><small>squares to work on</small></a>`+(hb.length?`<a href="#c-hebrew" class="wide4"><span class="t">Hebrew name, traditional gematria</span><span class="n">${g}${g>9?" → "+red(g):""}</span><small dir="rtl" style="text-align:right">${hb.join("")} = ${hb.map(c=>HV[c]).join(" + ")}</small><small style="margin-top:6px">${ISR(n)}</small></a>`:"");
  cores();vedic();chal(true);pyth();loshu();mobile();pyFill();pyPlay();if(!hbTouched){$("hbn").value=hb.length?hb.join(""):"";heb()}}
 $("nm").addEventListener("input",chart);$("dob").addEventListener("input",chart);
+
+/* jumps: open the target, highlight it, offer a way back */
+let backY=null;
+function flash(t){t.classList.remove("flash");void t.offsetWidth;t.classList.add("flash")}
+document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(!a||a.closest("nav"))return;
+ const h=a.getAttribute("href"),mm=h.match(/^#n-(\d|master|karmic)$/),from=window.scrollY;let t;
+ if(mm){cur=mm[1]==="master"?"11 22 33":mm[1]==="karmic"?"Karmic":+mm[1];tabs();t=$("numview")}
+ else{t=h.length>1&&document.getElementById(h.slice(1));if(!t)return}
+ e.preventDefault();(mm?$("numbers"):t).scrollIntoView({block:"start"});flash(t);
+ if(!a.closest("#back")){backY=from;$("back").hidden=false}});
+$("back").addEventListener("click",()=>{if(backY!=null)window.scrollTo({top:backY});backY=null;$("back").hidden=true});
 
 /* step player: shows a calculation one step at a time */
 const PLS={};
@@ -622,19 +650,19 @@ function cores(){const {d,n,m,b,lp,nn}=ME,has=clean(n).length>0,hb=hebL(n),nm=es
  const C=[
  {t:"Mulank",a:"Root number · from the day of birth",v:m,
   stands:`Your basic nature: your personality and how you see yourself. It comes from the day you were born, so it's fixed at birth.`,
-  mean:mkT(m)+` More in <a href="#numbers">Step 3</a>.`,all:N9.map(k=>[k,mkT(k)]),me:m,
+  mean:mkT(m),all:N9.map(k=>[k,mkT(k)]),me:m,id:"mulank",calc:"#vedic",strip:cmpRow("Mulank "+m,"birth day",N[m].f,N[m].c),
   how:`Take only the day you were born and reduce it to one digit.`,ex:`Day ${+d.d}: ${chain(+d.d).join(" → ")}`,
   steps:+d.d>9?[{say:`Take only the day you were born: the ${ord(+d.d)}.`,show:chipH(+d.d)},...redSteps(+d.d,false)]:[{say:`Take only the day you were born: the ${ord(+d.d)}. It's already one digit, so that's your Mulank.`,show:chipH(+d.d,1)}],
   st:"Vedic"},
  {t:"Bhagyank",a:"Destiny number in Indian usage · from the whole date",v:b,
   stands:`The direction your life tends to take, with its opportunities and lessons. Vedic numerology reads it together with Mulank: whether the two are friendly or in conflict matters more than either one alone.`,
-  mean:lpT(b),all:N9.map(k=>[k,lpT(k)]),me:b,
+  mean:lpT(b),all:N9.map(k=>[k,lpT(k)]),me:b,id:"bhagyank",calc:"#vedic",
   how:`Add every digit of the day, month and year, then reduce to one digit.`,
   steps:(()=>{const D=(d.d+d.m+d.y).split(""),t=bhaTotal(d);return [{say:`Write out every digit of your date of birth: day, month and year.`,show:D.map(x=>chipH(x)).join(" ")},{say:`Add all the digits together.`,show:`${D.join(" + ")} = ${chipH(t,t<10)}`},...(t>9?redSteps(t,false):[])]})(),ex:`${(d.d+d.m+d.y).split("").join("+")} = ${chain(bhaTotal(d)).join(" → ")}`,
   st:"Vedic"},
- {t:"Life Path",a:"Western reading of the whole date · keeps 11, 22, 33",v:fm([lp.v]),
+ {t:"Life Path",a:"Whole date · keeps 11, 22, 33",v:fm([lp.v]),
   stands:`Your core personality, natural talents, life mission and the challenges you are here to overcome. Western numerology keeps 11, 22 and 33 here as master numbers.`,
-  mean:isM(lp.v)?"":lpT(lp.v),all:N9.map(k=>[k,lpT(k)]),me:lp.v,
+  mean:isM(lp.v)?"":lpT(lp.v),all:N9.map(k=>[k,lpT(k)]),me:lp.v,id:"lifepath",calc:"#pythagorean",strip:WLP[lp.v]?cmpRow("Life Path "+lp.v,"whole date, as partners",WLP[lp.v].g,WLP[lp.v].r):"",more:lpMore(lp.v),
   steps:(()=>{const D=(d.d+d.m+d.y).split(""),A=bhaTotal(d),pc=x=>chain(x,true).map((v,i,a)=>chipH(v,i===a.length-1)).join(" → ");return [
    {say:`First way: reduce the day on its own.`,show:pc(+d.d)},{say:`Reduce the month on its own.`,show:pc(+d.m)},{say:`Reduce the year on its own.`,show:pc(+d.y)},
    {say:`Add the three results.`,show:`${lp.p.join(" + ")} = ${chipH(lp.t,lp.t<10||isM(lp.t))}`},...(lp.t>9?redSteps(lp.t,true):[]),
@@ -642,45 +670,53 @@ function cores(){const {d,n,m,b,lp,nn}=ME,has=clean(n).length>0,hb=hebL(n),nm=es
    {say:isM(lp.c.at(-1))&&isM(lp.a.at(-1))?`Both ways land on the master number ${lp.v}, so ${lp.v} is your Life Path.`:lp.via?`The ${lp.via==="c"?"first":"second"} way lands on the master number ${lp.v}, so ${lp.v} is your Life Path.`:`Both ways give ${lp.v}, so that's your Life Path.`,show:chipH(lp.v,1)}]})(),
   how:`Two common ways: reduce the day, month and year separately and add them, or add every digit at once. Stop at 11, 22 or 33. If either way lands on a master number, it counts.`,
   ex:`Separately: ${+d.d} → ${lp.p[0]}, ${+d.m} → ${lp.p[1]}, ${d.y} → ${lp.p[2]}; ${lp.p.join("+")} = ${lp.c.join(" → ")}<br>All digits: ${lp.a.join(" → ")}`,
-  st:"Western"},
- {t:"Birthday number",a:"The day of the month, unreduced",v:+d.d,
+  st:"Vedic"},
+ {t:"Birthday number",a:"The day of the month, unreduced",v:+d.d,id:"birthday",me:+d.d,
   stands:`A specific natural talent or gift. It's simply the day of the month you were born.`,
   how:`No calculation: born on the ${ord(+d.d)}, your Birthday number is ${+d.d}.`,ex:`Born on the ${ord(+d.d)}`,
   st:"Western"},
  {t:"Expression",a:"Destiny number in Western usage · every letter of the name",v:has?fm([nn.E]):"–",
   stands:`The talents and abilities you came with, and how you naturally work and express yourself.`,
-  mean:has?nmT(nn.E,true):miss,all:N12.map(k=>[k,nmT(k,true)]),me:nn.E,
+  mean:has?nmT(nn.E,true):miss,all:N12.map(k=>[k,nmT(k,true)]),me:has?nn.E:0,id:"expression",calc:"#pythagorean",
   how:`Turn each letter of the full birth name into its Pythagorean value, add them, and reduce. Keep 11, 22 and 33.`,
   steps:has?letSteps(n,PY,()=>true,"","Pythagorean"):null,ex:has?`${nm}: ${chain(nn.e,true).join(" → ")}`:miss,
   st:"Western"},
  {t:"Soul Urge",a:"Heart's Desire · vowels of the name",v:has?fm([nn.V]):"–",
   stands:`Your inner motivation: what you long for and what truly satisfies you, often hidden from others.`,
-  mean:has?(nn.V?nmT(nn.V):"Your name has no vowels A, E, I, O or U."):miss,all:N12.map(k=>[k,nmT(k)]),me:nn.V,
+  mean:has?(nn.V?nmT(nn.V):"Your name has no vowels A, E, I, O or U."):miss,all:N12.map(k=>[k,nmT(k)]),me:has?nn.V:0,id:"soulurge",calc:"#pythagorean",
   how:`Add only the vowels A, E, I, O and U, then reduce. Keep 11, 22 and 33.`,
   steps:has&&nn.V?letSteps(n,PY,c=>VOW.includes(c),"vowels","Pythagorean"):null,ex:has?`Vowels of ${nm}: ${clean(n).split("").filter(c=>VOW.includes(c)).map(PY).join("+")||0} = ${chain(nn.v,true).join(" → ")}`:miss,
   st:"Western"},
  {t:"Personality",a:"Outer self · consonants of the name",v:has?fm([nn.K]):"–",
   stands:`Your outer self: the first impression you give, and the side you show before people know you well.`,
-  mean:has?(nn.K?nmT(nn.K):"Your name has no consonants."):miss,all:N12.map(k=>[k,nmT(k)]),me:nn.K,
+  mean:has?(nn.K?nmT(nn.K):"Your name has no consonants."):miss,all:N12.map(k=>[k,nmT(k)]),me:has?nn.K:0,id:"personality",calc:"#pythagorean",
   how:`Add only the consonants, then reduce. Keep 11, 22 and 33.`,
   steps:has&&nn.K?letSteps(n,PY,c=>!VOW.includes(c),"consonants","Pythagorean"):null,ex:has?`Consonants: ${clean(n).split("").filter(c=>!VOW.includes(c)).map(PY).join("+")||0} = ${chain(nn.k,true).join(" → ")}`:miss,
   st:"Western"}
  ];
- if(hb.length){const g=gem(n);C.push({t:"Hebrew name",a:"Traditional gematria · every Hebrew letter",v:red(g),
+ if(hb.length){const g=gem(n);C.push({t:"Hebrew name",a:"Traditional gematria · every Hebrew letter",v:red(g),id:"hebrew",calc:"#kabbalah",me:red(g),
   stands:`The total of the letters of your Hebrew name, with traditional gematria values. The Kabbalah lesson (Step 4f) explains gematria.`,
   how:`Add the value of each Hebrew letter (א 1 … ת 400), then reduce.`,
   steps:[{say:`Write out the Hebrew letters and give each its gematria value.`,wrap:1,show:`<span class="letters" dir="rtl">${hb.map(c=>`<span>${c}<i>${HV[c]}</i></span>`).join("")}</span>`},{say:`Add the values.`,show:`${hb.map(c=>HV[c]).join(" + ")} = ${chipH(g,g<10)}`},...(g>9?redSteps(g,false):[])],ex:`<span dir="rtl">${hb.join("")}</span>: ${hb.map(c=>HV[c]).join("+")} = ${chain(g).join(" → ")}<br><span class="note">${ISR(n)}</span>`,
   st:"Hebrew gematria"})}
- $("cores").innerHTML=C.map(c=>`<div class="panel core"><span class="n">${c.v}</span><span class="stream">${c.st}</span><h3>${c.t}</h3><p class="aka">${c.a}</p>
+ $("cores").innerHTML=C.map(c=>`<div class="panel core" id="c-${c.id}">${numHref(c.me)?`<a class="n" href="${numHref(c.me)}" aria-label="Open number ${c.me} in Step 3">${c.v}</a>`:`<span class="n">${c.v}</span>`}<span class="stream">${c.st}</span><h3>${c.t}</h3><p class="aka">${c.a}</p>
  <p class="lbl">What it stands for</p><p>${c.stands}</p>
  ${c.mean?`<p class="lbl">Your value</p><p>${c.mean}</p>`:""}
+ ${c.strip?`<p class="lbl">Which numbers get on with it</p>${c.strip}${LEG}`:""}
+ ${c.more||""}
+ <p class="clinks">${numHref(c.me)?`<a href="${numHref(c.me)}">Number ${c.me} in Step 3 →</a>`:""}${c.calc?`<a href="${c.calc}">How it's calculated →</a>`:""}</p>
  ${c.all?`<details><summary>All values</summary><ul class="vals">${c.all.map(([k,t])=>`<li${k===c.me?' class="me"':""}><b class="k">${k}</b><span>${t}</span></li>`).join("")}</ul></details>`:""}
  <details><summary>Work it out step by step</summary><p>${c.how}</p>${c.steps?`<div class="player" id="pl-${c.t.replace(/\W/g,"")}"></div>`:`<p class="ex">${c.ex}</p>`}</details></div>`).join("");C.forEach(c=>c.steps&&player("pl-"+c.t.replace(/\W/g,""),c.steps))}
 
+/* Life Path 1-9, fuller text from the Vedic stream's Life Path pages */
+const LPF={};
+function lpMore(n){const x=LPF[n];if(!x)return"";const li=a=>`<ul>${a.map(t=>`<li>${t}</li>`).join("")}</ul>`;
+ return`<details class="lpf"><summary>More about Life Path ${n}</summary><h4>Strengths</h4>${li(x.s)}<h4>Weaknesses</h4>${li(x.w)}<h4>Best professions</h4>${li(x.p)}<h4>Love and relationships</h4><p>${x.l}</p><h4>Lucky factors</h4><table>${x.k.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("")}</table></details>`}
 /* friendly and difficult numbers, two streams */
 const WLP={1:{g:[3,5,9],r:[2,4,8]},2:{g:[6,8,9],r:[1,4]},3:{g:[1,5,9],r:[]},4:{g:[2,6,8],r:[]},5:{g:[1,3,7],r:[]},6:{g:[2,8,9],r:[]},7:{g:[4,5,9],r:[]},8:{g:[2,4,6],r:[]},9:{g:[1,3,6],r:[]}};
-function cmpRow(st,sub,g,r){return`<div class="cr"><b><span class="stream">${st}</span><small>${sub}</small></b>${[1,2,3,4,5,6,7,8,9].map(k=>`<i class="${g.includes(k)?"g":r.includes(k)?"r":""}" aria-label="${k}: ${g.includes(k)?"good":r.includes(k)?"difficult":"not mentioned"}">${k}</i>`).join("")}</div>`}
-function cmpStrip(n){return`<div class="cmp"><h3>Which numbers get on with a ${n}?</h3>${cmpRow("Vedic","Mulank "+n,N[n].f,N[n].c)}${cmpRow("Western","Life Path "+n,WLP[n].g,WLP[n].r)}<p class="lg"><i class="g"></i>good <i class="r"></i>difficult <i></i>not mentioned</p><p class="lg">The streams don't agree, and they rate different numbers: Vedic rates your birth day (Mulank), Western rates your whole date (Life Path) as a partner match.</p></div>`}
+function cmpRow(t,sub,g,r){return`<div class="cr"><b>${t}<small>${sub}</small></b>${[1,2,3,4,5,6,7,8,9].map(k=>`<a href="#n-${k}" class="${g.includes(k)?"g":r.includes(k)?"r":""}" aria-label="${k}: ${g.includes(k)?"good":r.includes(k)?"difficult":"not mentioned"}. Open number ${k}">${k}</a>`).join("")}</div>`}
+const LEG=`<p class="lg"><i class="g"></i>good <i class="r"></i>difficult <i></i>not mentioned</p>`;
+function cmpStrip(n){return`<div class="cmp"><h3>Which numbers get on with a ${n}?</h3><span class="stream">Vedic</span>${cmpRow("Mulank "+n,"birth day",N[n].f,N[n].c)}${cmpRow("Life Path "+n,"whole date, as partners",WLP[n].g,WLP[n].r)}${LEG}<p class="lg">The two lists don't agree, and they rate different numbers: one rates your birth day (Mulank), the other your whole date (Life Path) as a partner match.</p></div>`}
 
 /* nine numbers tabs */
 let cur=1;const TABS=[1,2,3,4,5,6,7,8,9,"11 22 33","Karmic"];
@@ -701,14 +737,14 @@ const missing=ds=>{const c=count(ds);return [1,2,3,4,5,6,7,8,9].filter(n=>!c[n])
 function box(layout,ds){const c=count(ds);return `<div class="box" role="img" aria-label="Grid: ${layout.map(n=>c[n]?String(n).repeat(c[n]):"empty").join(", ")}">${layout.map(n=>c[n]?`<div>${String(n).repeat(c[n])}<small>${N[n].p}</small></div>`:`<div class="miss">${n}<small>missing</small></div>`).join("")}</div>`}
 function lsDigits(d,x){const ds=(d.d+d.m+d.y).split("").map(Number);if(x)ds.push(mul(d),bha(d));return ds}
 function vedic(){const {d,m,b}=ME;
- $("vmb").innerHTML=`<div class="steps"><span>Mulank:</span>${chain(+d.d).map((x,i,a)=>`<span class="chip${i===a.length-1?" f":""}">${x}</span>`).join(" → ")}<span>${N[m].p}</span></div><div class="steps"><span>Bhagyank:</span><span class="chip">${(d.d+d.m+d.y).split("").join("+")}</span> → ${chain(bhaTotal(d)).map((x,i,a)=>`<span class="chip${i===a.length-1?" f":""}">${x}</span>`).join(" → ")}<span>${N[b].p}</span></div><p>For your Mulank ${m}, the Bhagyank ${b} is <b>${m===b?"the same number, which doubles its qualities":N[m].f.includes(b)?"a friendly number":N[m].c.includes(b)?"a difficult number":"neutral"}</b>.</p>`;
+ $("vmb").innerHTML=`<div class="steps"><span><a class="nl" href="#c-mulank">Mulank</a>:</span>${chain(+d.d).map((x,i,a)=>`<span class="chip${i===a.length-1?" f":""}">${x}</span>`).join(" → ")}<span>${nl(m,N[m].p)}</span></div><div class="steps"><span><a class="nl" href="#c-bhagyank">Bhagyank</a>:</span><span class="chip">${(d.d+d.m+d.y).split("").join("+")}</span> → ${chain(bhaTotal(d)).map((x,i,a)=>`<span class="chip${i===a.length-1?" f":""}">${x}</span>`).join(" → ")}<span>${nl(b,N[b].p)}</span></div><p>For your Mulank ${nl(m)}, the Bhagyank ${nl(b)} is <b>${m===b?"the same number, which doubles its qualities":N[m].f.includes(b)?"a friendly number":N[m].c.includes(b)?"a difficult number":"neutral"}</b>.</p>`;
  const vd=[...d.d.split(""),...d.m.split(""),...d.y.slice(2).split("")].map(Number);vd.push(m,b);
  $("vgrid").innerHTML=box(VG,vd)+`<p class="note">Digits used: ${vd.filter(x=>x).join(", ")}.</p>`;
  /* mahadasha */
  const by=+d.y,now=new Date(),age=(now-new Date(by,+d.m-1,+d.d))/31557600000;let s=0,n=m,rows=[];
  while(s<Math.max(age+15,45)){rows.push([s,s+n,n]);s+=n;n=n%9+1}
  const mx=Math.max(...rows.map(r=>r[2]));
- $("dasha").innerHTML=`<div class="tl">${rows.map(r=>`<div class="${age>=r[0]&&age<r[1]?"now":""}"><span>Age ${r[0]}–${r[1]}</span><i style="width:${Math.max(30,r[2]/mx*100)}%">${r[2]} · ${N[r[2]].p}</i></div>`).join("")}</div>`}
+ $("dasha").innerHTML=`<div class="tl">${rows.map(r=>`<div class="${age>=r[0]&&age<r[1]?"now":""}"><span>Age ${r[0]}–${r[1]}</span><i style="width:${Math.max(30,r[2]/mx*100)}%">${nl(r[2],r[2]+" · "+N[r[2]].p)}</i></div>`).join("")}</div>`}
 
 /* chaldean */
 $("chtab").innerHTML=[1,2,3,4,5,6,7,8,9].map(n=>`<div><b>${n}</b>${Object.keys(CH).filter(k=>CH[k]===n).join(" ")||"none"}</div>`).join("");
@@ -720,7 +756,7 @@ function chal(fromChart){if(fromChart&&!chTouched)$("chn").value=$("nm").value;
  const t=L.reduce((a,c)=>a+CH[c],0),c=chain(t),r=c.at(-1);
  $("chs").innerHTML=`<span class="chip">${L.map(c=>CH[c]).join("+")}</span> → ${c.map((x,i)=>`<span class="chip${i===c.length-1?" f":""}">${x}</span>`).join(" → ")}`;
  const {m,b}=ME||{};const rel=k=>k===r?"the same number":N[k].f.includes(r)?"friendly":N[k].c.includes(r)?"difficult":"neutral";
- $("chm").innerHTML=`Compound number <b>${t}</b>, name number <b>${r}</b> (${N[r].p}).`+(m?` For your Mulank ${m} it is <b>${rel(m)}</b>, and for your Bhagyank ${b} it is <b>${rel(b)}</b>.`:"")}
+ $("chm").innerHTML=`Compound number <b>${t}</b>, name number <b>${nl(r)}</b> (${nl(r,N[r].p)}).`+(m?` For your Mulank ${nl(m)} it is <b>${rel(m)}</b>, and for your Bhagyank ${nl(b)} it is <b>${rel(b)}</b>.`:"")}
 $("chn").addEventListener("input",()=>{chTouched=true;chal()});
 
 /* pythagorean */
@@ -728,8 +764,8 @@ $("pytab").innerHTML=[1,2,3,4,5,6,7,8,9].map(n=>`<div><b>${n}</b>${"ABCDEFGHIJKL
 function pyth(){const {d,n,lp,nn,py}=ME,L=clean(n).split("").filter(Boolean);
  $("pyl").innerHTML=L.map(c=>`<span class="${VOW.includes(c)?"v":""}">${c}<i>${PY(c)}</i></span>`).join("")||`<p>${hebL(n).length?LAT+" Your Hebrew name is read with gematria in the Kabbalah lesson.":"Type your name at the top."}</p>`;
  const y=new Date().getFullYear();
- const R=[["Life Path",lp.via==="a"?lp.a:lp.c,`${lp.p.join("+")} = ${lp.c.join(" → ")}; all digits ${lp.a.join(" → ")}`],L.length&&["Expression",chain(nn.e,true),chain(nn.e,true).join(" → ")],L.length&&["Soul Urge",chain(nn.v,true),chain(nn.v,true).join(" → ")],L.length&&["Personality",chain(nn.k,true),chain(nn.k,true).join(" → ")],["Personal Year "+y,pyCalc(+d.d,+d.m,y).c,`${+d.d}+${+d.m}+${String(y).split("").join("+")} = ${pyCalc(+d.d,+d.m,y).c.join(" → ")}`]].filter(Boolean);
- $("pyout").innerHTML=`<div class="lines">${R.map(r=>{const v=r[1].at(-1),k=kd(r[1]);return `<div class="${[11,22,33].includes(v)?"s":""}"><b>${r[0]}: ${v}</b><span>${r[2]}</span>${[11,22,33].includes(v)?"<span>master number</span>":""}${k?`<span>passes ${k}: karmic debt</span>`:""}</div>`}).join("")}</div>`}
+ const R=[["Life Path",lp.via==="a"?lp.a:lp.c,`${lp.p.join("+")} = ${lp.c.join(" → ")}; all digits ${lp.a.join(" → ")}`,"#c-lifepath"],L.length&&["Expression",chain(nn.e,true),chain(nn.e,true).join(" → "),"#c-expression"],L.length&&["Soul Urge",chain(nn.v,true),chain(nn.v,true).join(" → "),"#c-soulurge"],L.length&&["Personality",chain(nn.k,true),chain(nn.k,true).join(" → "),"#c-personality"],["Personal Year "+y,pyCalc(+d.d,+d.m,y).c,`${+d.d}+${+d.m}+${String(y).split("").join("+")} = ${pyCalc(+d.d,+d.m,y).c.join(" → ")}`,"#py-home"]].filter(Boolean);
+ $("pyout").innerHTML=`<div class="lines">${R.map(r=>{const v=r[1].at(-1),k=kd(r[1]);return `<div class="${[11,22,33].includes(v)?"s":""}"><a class="rl" href="${r[3]}">${r[0]}: ${v} →</a><span>${r[2]}</span>${[11,22,33].includes(v)?`<a class="nl" href="#n-master">master number</a>`:""}${k?`<span>passes ${k}: <a class="nl" href="#n-karmic">karmic debt</a></span>`:""}</div>`}).join("")}</div>`}
 
 /* lo shu */
 const PL=[["Mental plane",[4,9,2]],["Emotional plane",[3,5,7]],["Practical plane",[8,1,6]],["Thought plane",[4,3,8]],["Will plane",[9,5,1]],["Action plane",[2,7,6]],["Diagonal of determination",[4,5,6]],["Diagonal of spirituality",[2,5,8]]];
@@ -738,16 +774,16 @@ function loshu(){const ds=lsDigits(ME.d,$("lsx").checked),c=count(ds);
  const L=PL.map(p=>{const h=p[1].filter(n=>c[n]).length;return h===3?`<div class="s"><b>${p[0]} (${p[1].join("-")})</b> full: a natural strength</div>`:h===0?`<div class="w"><b>${p[0]} (${p[1].join("-")})</b> empty: a lesson to work on</div>`:""}).join("");
  $("lslines").innerHTML=L||`<div>No full or empty lines. Your planes are partly filled, which is the most common pattern.</div>`;
  const mi=missing(ds),rep=Object.keys(c).filter(k=>c[k]>1);
- $("lsmiss").innerHTML=(mi.length?`<ul>${mi.map(n=>`<li><b>${n}</b> (${N[n].p}): ${LS[n]} takes conscious effort.</li>`).join("")}</ul>`:`<p>Nothing is missing.</p>`)+(rep.length?`<p><b>Repeated:</b> ${rep.map(k=>`${k} × ${c[k]} strengthens ${LS[k]}`).join("; ")}.</p>`:"")}
+ $("lsmiss").innerHTML=(mi.length?`<ul>${mi.map(n=>`<li><b>${nl(n)}</b> (${nl(n,N[n].p)}): ${LS[n]} takes conscious effort.</li>`).join("")}</ul>`:`<p>Nothing is missing.</p>`)+(rep.length?`<p><b>Repeated:</b> ${rep.map(k=>`${nl(k)} × ${c[k]} strengthens ${LS[k]}`).join("; ")}.</p>`:"")}
 $("lsx").addEventListener("change",loshu);
 
 /* mobile */
 function mobile(){const v=$("mob").value.replace(/\D/g,"");if(v.length<4){$("mobs").textContent="Type at least four digits.";$("mobl").innerHTML="";return}
  const c=chain(dsum(v)),r=c.at(-1),{m,b}=ME||{};
- $("mobs").innerHTML=`<span class="chip">${v.split("").join("+")}</span> → ${c.map((x,i)=>`<span class="chip${i===c.length-1?" f":""}">${x}</span>`).join(" → ")}<span>${N[r].p}</span>`;
+ $("mobs").innerHTML=`<span class="chip">${v.split("").join("+")}</span> → ${c.map((x,i)=>`<span class="chip${i===c.length-1?" f":""}">${x}</span>`).join(" → ")}<span>${nl(r,N[r].p)}</span>`;
  const out=[];
- if(m){[["Mulank",m],["Bhagyank",b]].forEach(([t,k])=>{const s=k===r||N[k].f.includes(r)?"s":N[k].c.includes(r)?"w":"";out.push(`<div class="${s}"><b>Total ${r} vs your ${t} ${k}</b> ${k===r?"same number: good":s==="s"?"friendly: good":s==="w"?"difficult: usually avoided":"neutral"}</div>`)})}
- out.push(`<div><b>Last digit ${v.at(-1)}</b> ${+v.at(-1)?N[v.at(-1)].p+", which colours every call":"a zero, read as a weak ending"}</div>`);
+ if(m){[["Mulank",m],["Bhagyank",b]].forEach(([t,k])=>{const s=k===r||N[k].f.includes(r)?"s":N[k].c.includes(r)?"w":"";out.push(`<div class="${s}"><b>Total ${nl(r)} vs your ${t} ${nl(k)}</b> ${k===r?"same number: good":s==="s"?"friendly: good":s==="w"?"difficult: usually avoided":"neutral"}</div>`)})}
+ out.push(`<div><b>Last digit ${v.at(-1)}</b> ${+v.at(-1)?nl(v.at(-1),N[v.at(-1)].p)+", which colours every call":"a zero, read as a weak ending"}</div>`);
  if(/00/.test(v))out.push(`<div class="w"><b>Double zero</b> two or more zeros in a row, read as an empty spot</div>`);
  const rr=v.match(/(\d)\1\1+/g);if(rr)rr.forEach(x=>out.push(`<div class="${/^(4|8)\1{3,}$/.test(x)?"w":""}"><b>Repeat ${x}</b> amplifies ${+x[0]?N[x[0]].p:"emptiness"}${/^(4|8)\1{3,}$/.test(x)?", usually flagged":""}</div>`));
  $("mobl").innerHTML=out.join("")}
@@ -758,7 +794,7 @@ const HB=[["א","Aleph",1],["ב","Bet",2],["ג","Gimel",3],["ד","Dalet",4],["ה
 let hbTouched=false;
 $("heb").innerHTML=HB.map((h,i)=>`<button data-i="${i}" aria-label="${h[1]}, ${h[2]}"><b>${h[0]}</b><small>${h[1]} ${h[2]}</small></button>`).join("");
 function heb(){const L=hebL($("hbn").value);if(!L.length){$("hebw").textContent="Type or tap Hebrew letters.";return}const t=gem(L.join(""));
- $("hebw").innerHTML=`<span class="chip" style="font-size:28px">${L.join("")}</span><span dir="ltr">= ${L.map(c=>HV[c]).join(" + ")} = <b>${t}</b>${t>9?", reduced "+chain(t).join(" → "):""}${t>9?` (${N[red(t)].p})`:` (${N[t].p})`}</span><p class="note" dir="ltr" style="flex-basis:100%;text-align:left">${ISR(L.join(""))}</p>`}
+ $("hebw").innerHTML=`<span class="chip" style="font-size:28px">${L.join("")}</span><span dir="ltr">= ${L.map(c=>HV[c]).join(" + ")} = <b>${t}</b>${t>9?", reduced "+chain(t).join(" → "):""}${t>9?` (${nl(red(t),N[red(t)].p)})`:` (${nl(t,N[t].p)})`}</span><p class="note" dir="ltr" style="flex-basis:100%;text-align:left">${ISR(L.join(""))}</p>`}
 $("hbn").addEventListener("input",()=>{hbTouched=true;heb()});
 $("heb").addEventListener("click",e=>{const b=e.target.closest("button");if(b){hbTouched=true;$("hbn").value+=HB[+b.dataset.i][0];heb()}});
 $("hebc").addEventListener("click",()=>{hbTouched=true;$("hbn").value="";heb()});
@@ -769,7 +805,7 @@ const rel=(a,b)=>N[a].f.includes(b)?["friendly",2]:N[a].c.includes(b)?["difficul
 function match(){const A=dateOf("ma"),B=dateOf("mb");if(!A||!B){$("mv").textContent="Enter both dates.";return}
  const a=mul(A),b=mul(B),r1=rel(a,b),r2=rel(b,a),sc=(r1[1]+r2[1])*25;
  const sum=sc>=75?"A strong pairing by Mulank.":sc>=50?"Workable: neither side clashes badly.":"A pairing that needs patience on both sides.";
- $("mv").innerHTML=`<p>A is Mulank <b>${a}</b> (${N[a].p}); B is Mulank <b>${b}</b> (${N[b].p}).</p><p>For ${a}, ${b} is <b>${r1[0]}</b>. For ${b}, ${a} is <b>${r2[0]}</b>.</p><div class="bar"><i style="width:${sc}%"></i></div><p>${sum}</p>`}
+ $("mv").innerHTML=`<p>A is Mulank <b>${nl(a)}</b> (${N[a].p}); B is Mulank <b>${nl(b)}</b> (${N[b].p}).</p><p>For ${a}, ${b} is <b>${r1[0]}</b>. For ${b}, ${a} is <b>${r2[0]}</b>.</p><div class="bar"><i style="width:${sc}%"></i></div><p>${sum}</p>`}
 ["ma","mb"].forEach(i=>$(i).addEventListener("input",match));
 
 /* quiz */
@@ -781,7 +817,7 @@ const nums=[1,2,3,4,5,6,7,8,9];const AZ="ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 const gens=[
  ()=>{const d=randDate(),a=mul(d);return{q:`Mulank of someone born on ${+d.d}-${+d.m}-${d.y}?`,a,o:pick(a,nums),why:`Only the day counts: ${chain(+d.d).join(" → ")}.`}},
  ()=>{const d=randDate(),a=bha(d);return{q:`Bhagyank of ${d.d}-${d.m}-${d.y}?`,a,o:pick(a,nums),why:`${(d.d+d.m+d.y).split("").join("+")} = ${chain(bhaTotal(d)).join(" → ")}.`}},
- ()=>{const d=randDate(),l=lifePath(d),a=l.v;return{q:`Western Life Path of ${d.d}-${d.m}-${d.y}?`,a,o:pick(a,[...nums,11,22,33]),why:`${+d.d} → ${l.p[0]}, ${+d.m} → ${l.p[1]}, ${d.y} → ${l.p[2]}; ${l.p.join("+")} = ${l.c.join(" → ")}; all digits ${l.a.join(" → ")}.`}},
+ ()=>{const d=randDate(),l=lifePath(d),a=l.v;return{q:`Life Path of ${d.d}-${d.m}-${d.y}?`,a,o:pick(a,[...nums,11,22,33]),why:`${+d.d} → ${l.p[0]}, ${+d.m} → ${l.p[1]}, ${d.y} → ${l.p[2]}; ${l.p.join("+")} = ${l.c.join(" → ")}; all digits ${l.a.join(" → ")}.`}},
  ()=>{const n=1+rnd(9);return{q:`Which planet rules number ${n}?`,a:N[n].p,o:pick(N[n].p,nums.map(k=>N[k].p)),why:`${n} is ${N[n].p} (${N[n].hi}).`}},
  ()=>{const n=1+rnd(9);return{q:`Gemstone for number ${n}?`,a:N[n].gem.split(" (")[0].split(",")[0],o:pick(N[n].gem.split(" (")[0].split(",")[0],nums.map(k=>N[k].gem.split(" (")[0].split(",")[0])),why:`${n}: ${N[n].gem}.`}},
  ()=>{const n=[1,2,3,5,6,8,9][rnd(7)];return{q:`Lucky day for number ${n}?`,a:N[n].day,o:pick(N[n].day,["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"]),why:`${n} (${N[n].p}): ${N[n].day}.`}},
