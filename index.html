@@ -375,7 +375,6 @@ footer{font-size:15px}
   <p>A phone number is treated like a name you use every day. Add all its digits and reduce to a single root, which is ruled by that number's planet. Practitioners then check:</p>
   <ul>
    <li>Whether the root is a <b>friendly number</b> for your Mulank and Bhagyank (the Vedic friend lists in The nine numbers), and not a difficult one.</li>
-   <li>The <b>last digit</b>, which is said to colour every call.</li>
    <li><b>Two or more zeros in a row</b>, which are read as "empty" spots that weaken the number.</li>
    <li><b>The same digit three or more times in a row</b>, which amplifies that planet for better or worse. Four or more 4s or 8s is usually flagged.</li>
   </ul>
@@ -784,8 +783,7 @@ function mobile(){const v=$("mob").value.replace(/\D/g,"");if(v.length<4){$("mob
  $("mobs").innerHTML=`<span class="chip">${v.split("").join("+")}</span> → ${c.map((x,i)=>`<span class="chip${i===c.length-1?" f":""}">${x}</span>`).join(" → ")}<span>${nl(r,N[r].p)}</span>`;
  const out=[`<div><span><b>Your number adds up to ${nl(r)}, ${nl(r,N[r].p)}: ${N[r].word.toLowerCase()}.</b> ${N[r].str.join(". ")}.</span></div>`];
  if(m){[["Mulank",m],["Bhagyank",b]].forEach(([t,k])=>{const s=k===r||N[k].f.includes(r)?"s":N[k].c.includes(r)?"w":"";out.push(`<div class="${s}"><span><b>For your ${t} ${nl(k)}: ${k===r?"the same number":s==="s"?"friendly":s==="w"?"difficult":"neutral"}.</b> ${k===r?`It matches your ${t}, which is good.`:s==="s"?`${r} supports ${k}, which is good.`:s==="w"?`${r} clashes with ${k}, so this number is usually avoided.`:"It neither helps nor works against you."}</span></div>`)})}
- {const l=+v.at(-1);out.push(`<div><span>${l?`<b>Last digit ${l}, ${nl(l,N[l].p)}: ${N[l].word.toLowerCase()},</b> which is said to colour every call.`:`<b>Last digit 0,</b> read as a weak ending.`}</span></div>`)}
- if(/00/.test(v))out.push(`<div class="w"><span><b>Double zero:</b> two or more zeros in a row are read as an empty spot that weakens the number.</span></div>`);
+  if(/00/.test(v))out.push(`<div class="w"><span><b>Double zero:</b> two or more zeros in a row are read as an empty spot that weakens the number.</span></div>`);
  const rr=v.match(/(\d)\1\1+/g);if(rr)rr.forEach(x=>{const k=+x[0],fl=/^(4|8)\1{3,}$/.test(x);out.push(`<div class="${fl?"w":""}"><span>${k?`<b>${x} repeats ${nl(k,N[k].p)}, ${N[k].word.toLowerCase()},</b> which makes it stronger, for better or worse: ${N[k].str.slice(0,2).map(lc).join("; ")}.`:`<b>${x}</b> repeats zero, read as emptiness.`}${fl?" Four or more 4s or 8s in a row is usually flagged.":""}</span></div>`)});
  $("mobl").innerHTML=out.join("")}
 $("mob").addEventListener("input",mobile);
