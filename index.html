@@ -118,6 +118,15 @@ ul{padding-left:1.2em;margin:.3em 0 1em}li{margin:.2em 0}
 .box small{display:block;font-family:Hind,sans-serif;font-size:12px;color:#f7ead9;opacity:.8;margin-top:2px}
 .box .miss small{color:var(--soft)}
 .alt .box div{background:#ffffff1c}.alt .box div.miss{background:#00000033;color:#cdb6c6}
+.box div{position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent}.box div:focus-visible{outline:3px solid var(--saf);outline-offset:2px}
+.box .tip{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);width:min(260px,80vw);z-index:20;display:block;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:14px/1.45 Hind,sans-serif;text-align:start;overflow-wrap:normal;box-shadow:0 8px 24px #0006;visibility:hidden;opacity:0;transition:opacity .15s;cursor:auto}
+.box .tip::after{content:"";position:absolute;left:0;right:0;top:100%;height:10px}
+.box div:nth-child(-n+3) .tip{bottom:auto;top:calc(100% + 8px)}.box div:nth-child(-n+3) .tip::after{top:auto;bottom:100%}
+.box div:nth-child(3n+1) .tip{left:0;transform:none}.box div:nth-child(3n) .tip{left:auto;right:0;transform:none}
+.box .tip span{display:block;margin-top:6px}.box .tip .th{margin:0;font-weight:600;color:var(--ink)}.box .tip .src{display:inline;margin:0;font-size:12px;color:var(--soft)}
+.box .tip a{color:var(--ver);font-weight:600}
+.box div.open .tip,.box div:focus-visible .tip{visibility:visible;opacity:1}
+@media(hover:hover){.box div:hover .tip{visibility:visible;opacity:1}}
 .lines{display:grid;gap:6px;margin:10px 0}
 .lines div{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;padding:8px 12px;border-radius:10px;background:var(--pale);font-size:15px}
 .lines .s{background:color-mix(in srgb,var(--ok) 22%,transparent)}
@@ -734,12 +743,19 @@ $("tabs").addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="Arrow
 const LO=[4,9,2,3,5,7,8,1,6],VG=[3,1,9,6,7,5,2,8,4];
 const count=ds=>{const c={};ds.forEach(x=>{if(x>0)c[x]=(c[x]||0)+1});return c};
 const missing=ds=>{const c=count(ds);return [1,2,3,4,5,6,7,8,9].filter(n=>!c[n])};
-function box(layout,ds){const c=count(ds);return `<div class="box" role="img" aria-label="Grid: ${layout.map(n=>c[n]?String(n).repeat(c[n]):"empty").join(", ")}">${layout.map(n=>c[n]?`<div>${String(n).repeat(c[n])}<small>${N[n].p}</small></div>`:`<div class="miss">${n}<small>missing</small></div>`).join("")}</div>`}
+function tip(n,k,id){const P=N[n],src=t=>` <span class="src">(${t})</span>`,ls="Astroridhis, Lo Shu guide",ap="Arun Pandit";
+ return `<span class="tip" role="tooltip" id="${id}"><span class="th">${k>1?`${n} × ${k}`:n} · ${P.p} · ${P.word}</span>`+
+ (k?`<span>${P.str[0]}. ${P.str[1]}.${src(ap)}</span><span>${k>1?`Repeated, so a stronger quality: ${LS[n]}. Too many can tip it into excess.`:`Present, so a strength: ${LS[n]}.`}${src(ls)}</span>`
+   :`<span>Missing, so an area that takes effort: ${LS[n]}.${src(ls)}</span><span>Remedy for ${P.p}: ${P.rem[0]}.${src(ap)}</span>`)+
+ `<span><a href="${numHref(n)}" tabindex="-1">More about ${n} →</a></span></span>`}
+function box(layout,ds,id){const c=count(ds);return `<div class="box" role="group" aria-label="Grid: ${layout.map(n=>c[n]?String(n).repeat(c[n]):"empty").join(", ")}. Hover over or tap a square to see its meaning, or press Enter on a square to open that number.">${layout.map(n=>c[n]?`<div tabindex="0" aria-describedby="${id}-${n}">${String(n).repeat(c[n])}<small>${N[n].p}</small>${tip(n,c[n],id+"-"+n)}</div>`:`<div class="miss" tabindex="0" aria-describedby="${id}-${n}">${n}<small>missing</small>${tip(n,0,id+"-"+n)}</div>`).join("")}</div>`}
+document.addEventListener("click",e=>{const t=e.target,cell=t.closest(".box>div");document.querySelectorAll(".box>div.open").forEach(x=>x!==cell&&x.classList.remove("open"));if(cell&&!t.closest(".tip"))cell.classList.toggle("open");if(t.closest(".tip a"))cell.classList.remove("open")});
+document.addEventListener("keydown",e=>{const cell=e.target.closest?.(".box>div");if(cell&&e.key==="Enter"){e.preventDefault();cell.querySelector(".tip a").click()}if(e.key==="Escape")document.querySelectorAll(".box>div.open").forEach(x=>x.classList.remove("open"))});
 function lsDigits(d,x){const ds=(d.d+d.m+d.y).split("").map(Number);if(x)ds.push(mul(d),bha(d));return ds}
 function vedic(){const {d,m,b}=ME;
  $("vmb").innerHTML=`<div class="steps"><span><a class="nl" href="#c-mulank">Mulank</a>:</span>${chain(+d.d).map((x,i,a)=>`<span class="chip${i===a.length-1?" f":""}">${x}</span>`).join(" → ")}<span>${nl(m,N[m].p)}</span></div><div class="steps"><span><a class="nl" href="#c-bhagyank">Bhagyank</a>:</span><span class="chip">${(d.d+d.m+d.y).split("").join("+")}</span> → ${chain(bhaTotal(d)).map((x,i,a)=>`<span class="chip${i===a.length-1?" f":""}">${x}</span>`).join(" → ")}<span>${nl(b,N[b].p)}</span></div><p>For your Mulank ${nl(m)}, the Bhagyank ${nl(b)} is <b>${m===b?"the same number, which doubles its qualities":N[m].f.includes(b)?"a friendly number":N[m].c.includes(b)?"a difficult number":"neutral"}</b>.</p>`;
  const vd=[...d.d.split(""),...d.m.split(""),...d.y.slice(2).split("")].map(Number);vd.push(m,b);
- $("vgrid").innerHTML=box(VG,vd)+`<p class="note">Digits used: ${vd.filter(x=>x).join(", ")}.</p>`;
+ $("vgrid").innerHTML=box(VG,vd,"vg")+`<p class="note">Digits used: ${vd.filter(x=>x).join(", ")}.</p>`;
  /* mahadasha */
  const by=+d.y,now=new Date(),age=(now-new Date(by,+d.m-1,+d.d))/31557600000;let s=0,n=m,rows=[];
  while(s<Math.max(age+15,45)){rows.push([s,s+n,n]);s+=n;n=n%9+1}
@@ -770,7 +786,7 @@ function pyth(){const {d,n,lp,nn,py}=ME,L=clean(n).split("").filter(Boolean);
 /* lo shu */
 const PL=[["Mental plane",[4,9,2]],["Emotional plane",[3,5,7]],["Practical plane",[8,1,6]],["Thought plane",[4,3,8]],["Will plane",[9,5,1]],["Action plane",[2,7,6]],["Diagonal of determination",[4,5,6]],["Diagonal of spirituality",[2,5,8]]];
 function loshu(){const ds=lsDigits(ME.d,$("lsx").checked),c=count(ds);
- $("lsgrid").innerHTML=box(LO,ds);
+ $("lsgrid").innerHTML=box(LO,ds,"ls");
  const L=PL.map(p=>{const h=p[1].filter(n=>c[n]).length;return h===3?`<div class="s"><b>${p[0]} (${p[1].join("-")})</b> full: a natural strength</div>`:h===0?`<div class="w"><b>${p[0]} (${p[1].join("-")})</b> empty: a lesson to work on</div>`:""}).join("");
  $("lslines").innerHTML=L||`<div>No full or empty lines. Your planes are partly filled, which is the most common pattern.</div>`;
  const mi=missing(ds),rep=Object.keys(c).filter(k=>c[k]>1);
